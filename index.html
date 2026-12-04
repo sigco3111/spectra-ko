@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spectra: light-physics playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Spectra: 빛 물리 놀이터</title>
 <style>
 :root{
   --barrel:#0b0c0e; --graphite:#17181b; --graphite-2:#1f2125; --graphite-3:#2a2c31;
   --ivory:#ece7db; --paint:#9a968c; --dim:#605e58; --index:#ff8a3c;
   --rule:rgba(236,231,219,.10); --rule-2:rgba(236,231,219,.18);
-  --sans:"Avenir Next","Avenir","Futura","Century Gothic","Segoe UI",system-ui,sans-serif;
+  --sans:"Avenir Next","Avenir","Futura","Century Gothic","Segoe UI","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --bar-h:46px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -263,33 +266,33 @@ canvas{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
     <span>Spectra</span>
   </div>
   <div class="mode" id="mode" data-key="mode">
-    <button data-m="3d" class="on"><b>3D</b><span>Path tracer</span></button>
-    <button data-m="2d"><b>2D</b><span>Light table</span></button>
+    <button data-m="3d" class="on"><b>3D</b><span>패스 트레이서</span></button>
+    <button data-m="2d"><b>2D</b><span>라이트 테이블</span></button>
     <i class="tick"></i>
   </div>
   <div class="menu" id="preset" data-key="presets">
-    <button class="menu-btn"><small>Preset</small><b id="presetName"></b><svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button class="menu-btn"><small>프리셋</small><b id="presetName"></b><svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <div class="menu-pop" id="presetPop"></div>
   </div>
   <div class="grow"></div>
   <div class="hist off" id="hist" data-key="2d.undo">
-    <button class="ib" id="undo" title="Undo (⌘Z)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5.5 3 2.5 6l3 3"/><path d="M2.5 6h6.5a4 4 0 0 1 0 8H6"/></svg></button>
-    <button class="ib" id="redo" title="Redo (⇧⌘Z)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.5 3l3 3-3 3"/><path d="M13.5 6H7a4 4 0 0 0 0 8h3"/></svg></button>
+    <button class="ib" id="undo" title="실행 취소 (⌘Z)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5.5 3 2.5 6l3 3"/><path d="M2.5 6h6.5a4 4 0 0 1 0 8H6"/></svg></button>
+    <button class="ib" id="redo" title="다시 실행 (⇧⌘Z)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.5 3l3 3-3 3"/><path d="M13.5 6H7a4 4 0 0 0 0 8h3"/></svg></button>
   </div>
   <div class="stats">
-    <div class="stat"><b id="st1">0</b><span id="st1l">samples per pixel</span></div>
-    <div class="stat"><b id="st2">0.0 ms</b><span>frame time</span></div>
-    <div class="stat"><b id="st3">100%</b><span>resolution scale</span></div>
+    <div class="stat"><b id="st1">0</b><span id="st1l">픽셀당 샘플 수</span></div>
+    <div class="stat"><b id="st2">0.0 ms</b><span>프레임 시간</span></div>
+    <div class="stat"><b id="st3">100%</b><span>해상도 배율</span></div>
   </div>
-  <button id="tourBtn" class="tb" data-key="tour" title="Take the guided tour"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="9" r="6.8"/><path d="M6.9 7.1a2.2 2.2 0 1 1 3.3 1.9c-.8.5-1.2.9-1.2 1.8" stroke-linecap="round"/><circle cx="9" cy="12.9" r=".6" fill="currentColor" stroke="none"/></svg><b>Tutorial</b></button>
-  <button id="chalBtn" class="tb" data-key="chal" title="Learn by doing: short tasks from basic to advanced"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 16V2.5M4 3.5h9.5l-2.2 3 2.2 3H4"/></svg><b>Challenges</b></button>
-  <button id="shot" title="Save a PNG of the current render"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 5.5h3l1.2-2h4.6l1.2 2h3v9h-13z" stroke-linejoin="round"/><circle cx="9" cy="9.8" r="2.7"/></svg><b>Save PNG</b></button>
+  <button id="tourBtn" class="tb" data-key="tour" title="둘러보기 시작"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="9" r="6.8"/><path d="M6.9 7.1a2.2 2.2 0 1 1 3.3 1.9c-.8.5-1.2.9-1.2 1.8" stroke-linecap="round"/><circle cx="9" cy="12.9" r=".6" fill="currentColor" stroke="none"/></svg><b>둘러보기</b></button>
+  <button id="chalBtn" class="tb" data-key="chal" title="직접 해 보며 배우기: 기초부터 고급까지 짧은 과제"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 16V2.5M4 3.5h9.5l-2.2 3 2.2 3H4"/></svg><b>도전 과제</b></button>
+  <button id="shot" title="현재 렌더링을 PNG로 저장"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 5.5h3l1.2-2h4.6l1.2 2h3v9h-13z" stroke-linejoin="round"/><circle cx="9" cy="9.8" r="2.7"/></svg><b>PNG 저장</b></button>
 </header>
 
 <aside id="dock" class="off"></aside>
 
 <aside id="panel">
-  <div class="p-head" id="phead"><i class="knurl"></i><div class="p-title" id="ptitle">Path tracer</div><button id="collapse" title="Collapse panel"><svg viewBox="0 0 10 10"><path d="M1 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+  <div class="p-head" id="phead"><i class="knurl"></i><div class="p-title" id="ptitle">패스 트레이서</div><button id="collapse" title="패널 접기"><svg viewBox="0 0 10 10"><path d="M1 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
   <div class="p-wrap"><div class="p-body" id="p3d"></div><div class="p-body gone" id="p2d"></div></div>
 </aside>
 
@@ -308,7 +311,7 @@ canvas{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
      1. Core utilities, colour science (JS mirror of the GLSL pipeline), WebGL helpers
      2. Shared GLSL: spectral sampling, CIE matching, dispersion, Fresnel, tone mapping
      3. UI kit: custom slider / segmented control / swatches
-     4. Mode3D: progressive spectral path tracer + photon-mapped caustics
+     4. Mode3D: progressive spectral 패스 트레이서 + photon-mapped caustics
      5. Mode2D: GPU spectral light table + editor
      6. App shell: top bar, mode transition, stats, screenshot, main loop
    ===================================================================================== */
@@ -360,8 +363,8 @@ function fatal(title, msg) {
   $('#fatal').style.display = 'grid'; $('#fatalTitle').textContent = title; $('#fatalMsg').textContent = msg || '';
   throw new Error(title + (msg ? '\n' + msg : ''));
 }
-if (!gl) fatal('WebGL2 is not available in this browser.', 'Spectra needs WebGL2 with floating-point render targets. A current Chrome or Safari on a Mac has both.');
-if (!gl.getExtension('EXT_color_buffer_float')) fatal('This GPU cannot render to floating-point textures.', 'The EXT_color_buffer_float extension is missing.');
+if (!gl) fatal('이 브라우저에서는 WebGL2를 사용할 수 없습니다.', 'Spectra는 부동소수점 렌더 타깃을 지원하는 WebGL2가 필요합니다. 최신 Mac의 Chrome 또는 Safari에서 모두 지원됩니다.');
+if (!gl.getExtension('EXT_color_buffer_float')) fatal('이 GPU는 부동소수점 텍스처로 렌더링할 수 없습니다.', 'EXT_color_buffer_float 확장이 없습니다.');
 GLX.floatBlend = !!gl.getExtension('EXT_float_blend');
 // Accumulation format: 32-bit float when it can be blended, otherwise 16-bit (always blendable).
 GLX.ACC = GLX.floatBlend ? gl.RGBA32F : gl.RGBA16F;
@@ -373,7 +376,7 @@ function compileShader(type, src, name) {
     const log = gl.getShaderInfoLog(s) || '';
     const numbered = src.split('\n').map((l, i) => String(i + 1).padStart(4) + '  ' + l).join('\n');
     console.error('Shader compile failed: ' + name + '\n' + log + '\n' + numbered);
-    fatal('A shader failed to compile (' + name + ').', log);
+    fatal('셰이더 컴파일에 실패했습니다 (' + name + ').', log);
   }
   return s;
 }
@@ -382,7 +385,7 @@ function program(vs, fs, name) {
   gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vs, name + '.vert'));
   gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fs, name + '.frag'));
   gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) fatal('A shader failed to link (' + name + ').', gl.getProgramInfoLog(p));
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) fatal('셰이더 링크에 실패했습니다 (' + name + ').', gl.getProgramInfoLog(p));
   const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
   for (let i = 0; i < n; i++) { const info = gl.getActiveUniform(p, i); const nm = info.name.replace(/\[0\]$/, ''); u[nm] = gl.getUniformLocation(p, info.name); }
   return { p, u, name };
@@ -399,7 +402,7 @@ function framebuffer(...texs) {
   texs.forEach((t, i) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, t, 0));
   gl.drawBuffers(texs.map((_, i) => gl.COLOR_ATTACHMENT0 + i));
   const st = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
-  if (st !== gl.FRAMEBUFFER_COMPLETE) fatal('A render target could not be created.', 'Framebuffer status 0x' + st.toString(16));
+  if (st !== gl.FRAMEBUFFER_COMPLETE) fatal('렌더 타깃을 만들 수 없습니다.', 'Framebuffer status 0x' + st.toString(16));
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); f.w = texs[0].w; f.h = texs[0].h; return f;
 }
 const bindTex = (unit, tex, loc) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc, unit); };
@@ -515,7 +518,7 @@ void main(){ o=texelFetch(uTex,ivec2(gl_FragCoord.xy),0)*uScale; }`;
    ===================================================================================== */
 // Challenges lock every control they do not teach. Each control carries a key; anything interactive asks Lock.can(key).
 const Lock = {
-  on: false, allow: new Set(), tip: 'Unlocks in a later challenge',
+  on: false, allow: new Set(), tip: '이후 도전 과제에서 열립니다',
   can(k) { return !this.on || k === '+' || this.allow.has(k) || this.allow.has('*'); },   // '+' marks things that are never locked
   set(keys) { this.on = !!keys; this.allow = new Set(keys || []); this.paint(); },
   paint() { document.querySelectorAll('[data-key]').forEach(e => { const l = !this.can(e.dataset.key); e.classList.toggle('locked', l); if (l) e.setAttribute('data-lock', this.tip); else e.removeAttribute('data-lock'); }); }
@@ -578,7 +581,7 @@ function Swatches(o) {
   const root = keyed(el('div', 'ctl'), o); const h = el('div', 'ctl-head'); const lab = el('span', 'ctl-label', o.label), val = el('span', 'ctl-val'); h.append(lab, val);
   const sw = el('div', 'sw'); root.append(h, sw); let v = o.value;
   const btns = o.colors.map((c, i) => { const b = el('button'); b.title = c.name; b.style.background = c.css; b.onclick = () => { if (v !== i && Lock.can(o.key)) { v = i; paint(); o.onChange(i); } }; sw.append(b); return b; });
-  const paint = () => { btns.forEach((b, i) => b.classList.toggle('on', i === v)); val.textContent = v >= 0 && o.colors[v] ? o.colors[v].name : 'Mixed'; };
+  const paint = () => { btns.forEach((b, i) => b.classList.toggle('on', i === v)); val.textContent = v >= 0 && o.colors[v] ? o.colors[v].name : '혼합'; };
   root.set = x => { v = x; paint(); }; root.label = t => { lab.textContent = t; }; paint(); return root;
 }
 function Section(title) {
@@ -593,9 +596,9 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 
 // Glass tints shared by both modes (transmittance per unit length at density 1)
 const TINTS = [
-  { name: 'Clear', c: [1, 1, 1] }, { name: 'Aqua', c: [0.45, 0.88, 0.95] }, { name: 'Emerald', c: [0.42, 0.9, 0.55] },
-  { name: 'Amber', c: [0.98, 0.74, 0.32] }, { name: 'Rose', c: [0.97, 0.52, 0.62] }, { name: 'Amethyst', c: [0.68, 0.48, 0.95] }, { name: 'Smoke', c: [0.5, 0.5, 0.52] }];
-TINTS.forEach(t => { t.css = t.name === 'Clear' ? 'linear-gradient(135deg,#f4f6fa,#aeb6c4)' : `rgb(${t.c.map(v => Math.round(255 * Math.pow(v, 1 / 2.2))).join(',')})`; });
+  { name: '투명', c: [1, 1, 1] }, { name: '아쿠아', c: [0.45, 0.88, 0.95] }, { name: '에메랄드', c: [0.42, 0.9, 0.55] },
+  { name: '호박색', c: [0.98, 0.74, 0.32] }, { name: '장미색', c: [0.97, 0.52, 0.62] }, { name: '자수정', c: [0.68, 0.48, 0.95] }, { name: '연기색', c: [0.5, 0.5, 0.52] }];
+TINTS.forEach(t => { t.css = t.name === '투명' ? 'linear-gradient(135deg,#f4f6fa,#aeb6c4)' : `rgb(${t.c.map(v => Math.round(255 * Math.pow(v, 1 / 2.2))).join(',')})`; });
 
 /* =====================================================================================
    4. Mode3D shaders
@@ -605,7 +608,7 @@ const MAXC = 24;                                   // photon importance cones (l
 const MRT_MAX = gl.getParameter(gl.MAX_DRAW_BUFFERS);
 const HAZE_MID = MRT_MAX >= 7;                     // room to record three extra path vertices for beams inside glass
 
-// Analytic scene shared by the path tracer, the photon tracer and the light sensor.
+// Analytic scene shared by the 패스 트레이서, the photon tracer and the light sensor.
 const GLSL_SCENE3D = `
 uniform int uVis;             // bit i set = object with id i is in the scene
 uniform vec4 uSph;            // glass sphere: centre, radius
@@ -814,7 +817,7 @@ vec3 causticS(vec3 p){
 }
 `;
 
-/* ---------- progressive spectral path tracer ---------------------------------------- */
+/* ---------- progressive spectral 패스 트레이서 ---------------------------------------- */
 const FS_PT = GLSL_HEAD + GLSL_SPECTRAL + GLSL_RNG + GLSL_SCENE3D + GLSL_CAUSTIC + `
 uniform vec2 uRes; uniform uint uFrame; uniform int uSample;
 uniform vec3 uCamP,uCamR,uCamU,uCamF; uniform float uTanFov,uAspect,uShift,uAperture,uFocus;
@@ -1097,7 +1100,7 @@ const FS_HAZE = GLSL_HEAD + `
 uniform sampler2D uGA; uniform float uRatio;
 in vec3 vCol; in float vDist; in float vTol; out vec4 o;
 void main(){
-  float sd=texelFetch(uGA,ivec2(gl_FragCoord.xy*uRatio),0).z;   // averaged first-hit distance from the path tracer
+  float sd=texelFetch(uGA,ivec2(gl_FragCoord.xy*uRatio),0).z;   // averaged first-hit distance from the 패스 트레이서
   if(vDist>sd+vTol) discard;
   o=vec4(vCol,1.0);
 }`;
@@ -1198,12 +1201,12 @@ const Mode3D = (() => {
   const CE = CAUSTIC_EXTENT, CS = 2048, CSW = 1024, CSH = 512;   // caustic maps: floor half-extent and resolution, screen resolution
   const PW = 1024, PH = 1024, HAZE_ROWS = 48;   // photon texture; rows of it drawn as haze beams
   const SPP_CAP = 4000, PHOTON_CAP = 2e9, HAZE_CAP = 1500;
-  const METALS = [{ name: 'Gold', c: [1.0, 0.77, 0.34] }, { name: 'Copper', c: [0.96, 0.64, 0.54] }, { name: 'Chrome', c: [0.82, 0.83, 0.85] }];
+  const METALS = [{ name: '금', c: [1.0, 0.77, 0.34] }, { name: '구리', c: [0.96, 0.64, 0.54] }, { name: '크롬', c: [0.82, 0.83, 0.85] }];
   METALS.forEach(m => { m.css = `rgb(${m.c.map(v => Math.round(255 * Math.pow(v, 1 / 2.2))).join(',')})`; });
   const OBJS = [
-    { key: 'prism', id: 2, name: 'Prism', glass: true, turn: true }, { key: 'sphere', id: 3, name: 'Sphere', glass: true }, { key: 'crystal', id: 4, name: 'Crystal', glass: true, turn: true },
-    { key: 'lens', id: 5, name: 'Lens', glass: true, turn: true }, { key: 'cube', id: 6, name: 'Cube', glass: true, turn: true }, { key: 'diamond', id: 7, name: 'Diamond', glass: true, turn: true },
-    { key: 'ring', id: 8, name: 'Ring' }, { key: 'mirror', id: 9, name: 'Mirror', turn: true }, { key: 'screen', id: 13, name: 'Back wall', turn: true }];
+    { key: 'prism', id: 2, name: '프리즘', glass: true, turn: true }, { key: 'sphere', id: 3, name: '구', glass: true }, { key: 'crystal', id: 4, name: '크리스털', glass: true, turn: true },
+    { key: 'lens', id: 5, name: '렌즈', glass: true, turn: true }, { key: 'cube', id: 6, name: '정육면체', glass: true, turn: true }, { key: 'diamond', id: 7, name: '다이아몬드', glass: true, turn: true },
+    { key: 'ring', id: 8, name: '링' }, { key: 'mirror', id: 9, name: '거울', turn: true }, { key: 'screen', id: 13, name: '뒷벽', turn: true }];
   const NAMES = Object.fromEntries(OBJS.map(o => [o.key, o.name])), GLASS = OBJS.filter(o => o.glass).map(o => o.key), TURNS = OBJS.filter(o => o.turn).map(o => o.key);
   const defObjs = () => ({
     prism: { on: true, x: 0, z: 0, rot: -40, tint: 0, dens: 0 }, sphere: { on: true, x: 1.5, z: -2.3, rot: 0, tint: 0, dens: 0 }, crystal: { on: true, x: -1.5, z: -2.4, rot: 20, tint: 5, dens: 0.6 },
@@ -1219,68 +1222,68 @@ const Mode3D = (() => {
   };
   const ic = s => s;   // preset icons are 28x28 SVG fragments
   const PRESETS = [
-    { name: 'Pink Floyd prism', group: 'Refraction', note: 'A pencil of white light fans into a spectrum through haze.',
+    { name: '핑크 플로이드 프리즘', group: '굴절', note: '가느다란 백색광이 안개 속에서 스펙트럼으로 퍼집니다.',
       icon: ic('<path d="M14 6l8 14H6z"/><path d="M1 16l9-3"/><path d="M17 12l10 2" stroke="#ff5a5a"/><path d="M17.5 13.2 27 17" stroke="#ffd24a"/><path d="M18 14.4 27 20" stroke="#5fd08a"/><path d="M18.5 15.6 27 23" stroke="#5b8cff"/>'), s: {
       cam: { yaw: 0.35, pitch: 0.62, dist: 9.5, tx: 0.9, ty: 0.2, tz: 0.5 }, lights: [{ az: 180, el: 9, width: 0.55, aim: 'prism', temp: 6200 }], fill: 0.2, haze: 0.6,
       ior: 1.5, disp: 0.75, aperture: 0, focus: 9, bounces: 8, exposure: 3.5,
       objs: { prism: { x: 0, z: 0, rot: -40, tint: 0, dens: 0 }, sphere: { x: 1.5, z: -2.3, rot: 0, tint: 0, dens: 0 }, crystal: { x: -1.5, z: -2.4, rot: 20, tint: 5, dens: 0.6 }, ring: { x: -2.9, z: 1.3, rot: 0, metal: 0 } } } },
-    { name: 'Caustic pool', group: 'Showcase', note: 'A broad beam from above focuses through tinted glass onto the floor.',
+    { name: '코스틱 웅덩이', group: '쇼케이스', note: '위에서 내려오는 넓은 빔이 색유리를 통과해 바닥에 모입니다.',
       icon: ic('<circle cx="14" cy="11" r="6"/><ellipse cx="14" cy="22" rx="8" ry="2.6"/><ellipse cx="14" cy="22" rx="2.4" ry="0.9" fill="currentColor"/>'), s: {
       cam: { yaw: 0.25, pitch: 0.86, dist: 8.2, tx: 0.2, ty: 0, tz: 0.35 }, lights: [{ az: 222, el: 50, width: 15, aim: 'center', temp: 5600 }], fill: 1.3, haze: 0,
       ior: 1.5, disp: 0.3, aperture: 0, focus: 8, bounces: 9, exposure: -2,
       objs: { prism: { x: -2.3, z: -1.2, rot: 15, tint: 0, dens: 0 }, sphere: { x: 0.15, z: 0.0, rot: 0, tint: 1, dens: 0.5 }, crystal: { x: 1.75, z: -0.55, rot: 30, tint: 2, dens: 0.55 }, ring: { x: -0.95, z: 1.45, rot: 0, metal: 0 } } } },
-    { name: 'Crystal cathedral', group: 'Showcase', note: 'Low warm light, amethyst crystal, long coloured shadows and shallow focus.',
+    { name: '크리스털 대성당', group: '쇼케이스', note: '낮고 따뜻한 빛, 자수정 크리스털, 길게 드리운 색 그림자, 얕은 초점.',
       icon: ic('<path d="M14 4l8 5v10l-8 5-8-5V9z"/><path d="M6 9l8 5 8-5M14 14v10"/>'), s: {
       cam: { yaw: -0.52, pitch: 0.27, dist: 7.4, tx: 0.2, ty: 0.45, tz: 0.2 }, lights: [{ az: 152, el: 17, width: 13, aim: 'center', temp: 3600 }], fill: 0.45, haze: 0,
       ior: 1.62, disp: 0.55, aperture: 0.07, focus: 7.2, bounces: 10, exposure: 0.6,
       objs: { prism: { x: -1.75, z: 0.35, rot: 10, tint: 1, dens: 0.25 }, sphere: { x: 1.5, z: 0.95, rot: 0, tint: 4, dens: 0.45 }, crystal: { x: 0, z: 0, rot: 12, tint: 5, dens: 0.9 }, ring: { x: 1.2, z: -1.7, rot: 0, metal: 1 } } } },
-    { name: 'Cardioid', group: 'Reflection', note: 'Light grazing the inside of a chrome ring folds into the heart-shaped curve you see in a coffee cup.',
+    { name: '카디오이드', group: '반사', note: '크롬 링의 안쪽을 스치는 빛이 커피잔에서 보던 하트 모양 곡선으로 접힙니다.',
       icon: ic('<circle cx="14" cy="14" r="9"/><path d="M8 14c0-5 9-6 9 0s-9 5-9 0z" stroke="#ffd24a"/>'), s: {
       cam: { yaw: 0.45, pitch: 1.12, dist: 3.5, tx: 0, ty: 0, tz: 0.05 }, lights: [{ az: 205, el: 15, width: 6.5, aim: 'ring', temp: 5200 }], fill: 0.35, haze: 0,
       ior: 1.5, disp: 0.3, aperture: 0, focus: 4, bounces: 6, exposure: 0.2, objs: { ring: { x: 0, z: 0, metal: 2 } } } },
-    { name: 'Diamond fire', group: 'Colour', note: 'A brilliant cut bends light so hard (n = 2.42) that each facet throws its own coloured spark.',
+    { name: '다이아몬드의 불꽃', group: '색', note: '브릴리언트 컷은 빛을 매우 강하게 꺾어(n = 2.42) 면마다 제각각 색색의 불꽃을 튀깁니다.',
       icon: ic('<path d="M7 11l3-4h8l3 4-7 11z"/><path d="M7 11h14M11 7l3 4 3-4"/><path d="M3 20l2 1M24 22l2-1M22 4l1-2" stroke="#ff5a5a"/><path d="M4 6l2 1" stroke="#5b8cff"/>'), s: {
       cam: { yaw: 0.6, pitch: 0.46, dist: 4.4, tx: 0, ty: 0.3, tz: 0 }, lights: [{ az: 150, el: 56, width: 4.1, aim: 'diamond', temp: 6500 }], fill: 0.3, haze: 0,
       ior: 1.5, disp: 0.5, aperture: 0.025, focus: 4.3, bounces: 14, exposure: 0.1, objs: { diamond: { x: 0, z: 0, rot: 12 } } } },
-    { name: 'Burning glass', group: 'Refraction', note: 'A convex lens bends parallel light inward until it crosses at the focus.',
+    { name: '볼록렌즈 불붙이기', group: '굴절', note: '볼록 렌즈는 평행한 빛을 안쪽으로 꺾어 초점에서 한 점으로 모읍니다.',
       icon: ic('<path d="M10 4c3.4 5 3.4 15 0 20-3.4-5-3.4-15 0-20z"/><path d="M1 8h8M1 14h8M1 20h8"/><path d="M11 8l13 6M11 14h13M11 20l13-6" stroke="#ffd24a"/>'), s: {
       cam: { yaw: -0.78, pitch: 0.33, dist: 6.2, tx: 0.35, ty: 0.6, tz: 0 }, lights: [{ az: 180, el: 3, width: 4.2, aim: 'lens', temp: 5800 }], fill: 0.3, haze: 0.5,
       ior: 1.5, disp: 0.2, aperture: 0, focus: 6, bounces: 8, exposure: 1.6, objs: { lens: { x: 0, z: 0, rot: 90 }, screen: { x: 1.3, z: 0, rot: -90 } } } },
-    { name: 'Rainbow sphere', group: 'Refraction', note: 'One reflection inside a water-clear ball sends each colour back at its own angle, drawing a bow.',
+    { name: '무지개 구슬', group: '굴절', note: '물처럼 투명한 구슬 안에서 한 번 반사되면 색마다 다른 각도로 되돌아와 무지개를 그립니다.',
       icon: ic('<circle cx="17" cy="15" r="6"/><path d="M3 24a14 14 0 0 1 9-19" stroke="#ff5a5a"/><path d="M6 24a11 11 0 0 1 6-15" stroke="#5fd08a"/><path d="M9 24a8 8 0 0 1 3-11" stroke="#5b8cff"/>'), s: {
       cam: { yaw: -1.2, pitch: 0.95, dist: 5.6, tx: -1.0, ty: 0, tz: 0 }, lights: [{ az: 180, el: 14, width: 4.2, aim: 'sphere', temp: 6000 }], fill: 0.06, haze: 0,
       ior: 1.333, disp: 0.6, aperture: 0, focus: 7, bounces: 8, exposure: 5.4, objs: { sphere: { x: 0, z: 0 } } } },
-    { name: 'RGB shadows', group: 'Colour', note: 'Block one of three coloured lights and the other two mix: cyan, magenta and yellow shadows.',
+    { name: 'RGB 그림자', group: '색', note: '세 가지 색 조명 중 하나를 가리면 나머지 둘이 섞여 시안, 마젠타, 노랑 그림자가 생깁니다.',
       icon: ic('<circle cx="14" cy="10" r="6" stroke="#ff5a5a"/><circle cx="10" cy="17" r="6" stroke="#5fd08a"/><circle cx="18" cy="17" r="6" stroke="#5b8cff"/>'), s: {
       cam: { yaw: 0.05, pitch: 0.92, dist: 7.2, tx: 0.7, ty: 0, tz: 0 }, fill: 0.25, haze: 0,
       lights: [{ kind: 1, hue: 0, az: 150, el: 38, width: 13, aim: 'center' }, { kind: 1, hue: 120, az: 180, el: 38, width: 13, aim: 'center' }, { kind: 1, hue: 240, az: 210, el: 38, width: 13, aim: 'center' }],
       ior: 1.5, disp: 0.3, aperture: 0, focus: 7, bounces: 7, exposure: -0.4, objs: { ring: { x: -0.2, z: 0.9, metal: 2 }, sphere: { x: 0.2, z: -1.0 } } } },
-    { name: 'Laser show', group: 'Reflection', note: 'Three single-wavelength beams keep their colour as they refract and reflect; haze makes them visible.',
+    { name: '레이저 쇼', group: '반사', note: '단일 파장의 빔 세 줄은 굴절하고 반사해도 색을 유지하며, 안개가 그 경로를 보여 줍니다.',
       icon: ic('<path d="M2 22 12 8l5 12 9-14" stroke="#ff5a5a"/><path d="M2 8l10 12 6-8 8 6" stroke="#5fd08a"/><path d="M2 15h8l6 5 10-9" stroke="#5b8cff"/>'), s: {
       cam: { yaw: 0.3, pitch: 0.8, dist: 9, tx: 0.5, ty: 0.2, tz: 0 }, fill: 0.12, haze: 1.1,
       lights: [{ kind: 2, wave: 640, az: 185, el: 4, width: 0.3, aim: 'mirror' }, { kind: 2, wave: 532, az: 150, el: 5, width: 0.3, aim: 'prism' }, { kind: 2, wave: 465, az: 215, el: 4, width: 0.3, aim: 'cube' }],
       ior: 1.5, disp: 0.5, aperture: 0, focus: 9, bounces: 10, exposure: 3,
       objs: { mirror: { x: 1.2, z: 0.6, rot: -70 }, prism: { x: -0.6, z: -1.2, rot: -40 }, cube: { x: -0.3, z: 1.5, rot: 20 }, sphere: { x: 2.2, z: -1.4 } } } },
-    { name: 'Trapped light', group: 'Reflection', note: 'Inside glass, light that meets a face too obliquely cannot leave: it reflects completely.',
+    { name: '갇힌 빛', group: '반사', note: '유리 안에서 면에 너무 비스듬히 닿은 빛은 빠져나가지 못하고 전부 반사됩니다.',
       icon: ic('<rect x="6" y="6" width="16" height="16"/><path d="M1 18l5-2 16-7-10 13" stroke="#5fd08a"/>'), s: {
       cam: { yaw: 0.25, pitch: 0.95, dist: 5.2, tx: 0.1, ty: 0.2, tz: 0 }, fill: 0.2, haze: 1.2,
       lights: [{ kind: 2, wave: 532, az: 176, el: 3, width: 0.3, aim: 'cube' }, { kind: 2, wave: 640, az: 262, el: 3, width: 0.3, aim: 'cube' }],
       ior: 1.5, disp: 0.3, aperture: 0, focus: 5, bounces: 12, exposure: 2.6, objs: { cube: { x: 0, z: 0, rot: 38 } } } },
-    { name: 'Spectrum on the wall', group: 'Refraction', note: 'Newton’s experiment: a prism spreads a thin beam into a band of pure colours on a screen.',
+    { name: '벽 위의 스펙트럼', group: '굴절', note: '뉴턴의 실험: 프리즘이 가는 빔을 스크린 위에 순수한 색의 띠로 펼칩니다.',
       icon: ic('<path d="M9 8l6 11H3z"/><path d="M23 3v22"/><path d="M12 13l11-3" stroke="#ff5a5a"/><path d="M12.5 14 23 14" stroke="#5fd08a"/><path d="M13 15l10 3" stroke="#5b8cff"/>'), s: {
       cam: { yaw: 0.22, pitch: 0.2, dist: 9.2, tx: 1.4, ty: 0.75, tz: -1.4 }, lights: [{ az: 180, el: 2, width: 0.45, aim: 'prism', temp: 6200 }], fill: 0.15, haze: 0.5,
       ior: 1.5, disp: 1, aperture: 0, focus: 9, bounces: 8, exposure: 3, objs: { prism: { x: -1.2, z: 0.4, rot: -20 }, screen: { x: 2.4, z: -3.6, rot: 0 } } } },
-    { name: 'Stained glass', group: 'Colour', note: 'Tinted glass absorbs some wavelengths and passes the rest, so its shadow carries its colour.',
+    { name: '스테인드글라스', group: '색', note: '색유리는 일부 파장을 흡수하고 나머지를 통과시켜, 그림자에도 그 색이 묻어납니다.',
       icon: ic('<path d="M4 4h20v20H4z"/><path d="M4 12l8-8M12 24 24 9M4 19l9 5M14 4l10 12" /><path d="M9 9l4 5-5 3z" fill="#ff5a5a" stroke="none"/><path d="M16 15l5 2-3 5z" fill="#5b8cff" stroke="none"/><path d="M15 6l5 1-3 5z" fill="#ffd24a" stroke="none"/>'), s: {
       cam: { yaw: 0.15, pitch: 0.75, dist: 8, tx: 0.5, ty: 0, tz: 0.5 }, lights: [{ az: 200, el: 22, width: 14, aim: 'center', temp: 5400 }], fill: 0.5, haze: 0,
       ior: 1.5, disp: 0.15, aperture: 0, focus: 8, bounces: 9, exposure: -0.9,
       objs: { cube: { x: -0.9, z: 0.3, rot: 30, tint: 4, dens: 0.9 }, prism: { x: 0.6, z: -0.7, rot: 15, tint: 1, dens: 0.8 }, crystal: { x: 1.9, z: 0.6, rot: 40, tint: 5, dens: 1 }, sphere: { x: -2.2, z: -0.9, tint: 3, dens: 0.7 } } } },
-    { name: 'Macro', group: 'Showcase', note: 'A wide aperture keeps only a thin slice in focus; everything else melts into blur.',
+    { name: '접사', group: '쇼케이스', note: '조리개를 넓게 열면 아주 얇은 구간만 초점이 맞고 나머지는 흐려집니다.',
       icon: ic('<circle cx="14" cy="14" r="5"/><circle cx="14" cy="14" r="1.2" fill="currentColor"/><path d="M4 9V4h5M19 4h5v5M24 19v5h-5M9 24H4v-5"/>'), s: {
       cam: { yaw: 0.25, pitch: 0.16, dist: 3.1, tx: 0, ty: 0.5, tz: 0 }, lights: [{ az: 140, el: 28, width: 12, aim: 'crystal', temp: 5000 }], fill: 0.5, haze: 0,
       ior: 1.55, disp: 0.5, aperture: 0.16, focus: 2.7, bounces: 10, exposure: 0,
       objs: { crystal: { x: 0, z: 0, rot: 15, tint: 5, dens: 0.7 }, sphere: { x: 1.6, z: -1.8 }, diamond: { x: -1.5, z: -1.6, rot: 20 }, ring: { x: 0.9, z: -3.2, metal: 0 } } } },
-    { name: 'Moonlight', group: 'Showcase', note: 'A single cool source and almost no fill: shape comes from a few highlights and long shadows.',
+    { name: '달빛', group: '쇼케이스', note: '차가운 광원 하나와 거의 없는 보조광: 몇 개의 하이라이트와 긴 그림자가 형태를 만듭니다.',
       icon: ic('<path d="M19 4a10 10 0 1 0 5 16A11 11 0 0 1 19 4z"/>'), s: {
       cam: { yaw: -0.35, pitch: 0.34, dist: 8.4, tx: 0, ty: 0.3, tz: 0.4 }, lights: [{ az: 160, el: 42, width: 16, aim: 'center', temp: 11000 }], fill: 0.18, haze: 0,
       ior: 1.5, disp: 0.3, aperture: 0.03, focus: 8, bounces: 9, exposure: -1.3,
@@ -1417,7 +1420,7 @@ const Mode3D = (() => {
 
   /* ---- setup ---- */
   function init() {
-    P.pt = program(VS_FULL, FS_PT, 'path tracer'); P.photon = program(VS_FULL, FS_PHOTON, 'photon tracer');
+    P.pt = program(VS_FULL, FS_PT, '패스 트레이서'); P.photon = program(VS_FULL, FS_PHOTON, 'photon tracer');
     P.splat = program(VS_SPLAT, FS_SPLAT, 'caustic splat'); P.clow = program(VS_FULL, FS_CLOW, 'caustic average'); P.haze = program(VS_HAZE, FS_HAZE, 'haze beams');
     P.dnPre = program(VS_FULL, FS_DN_PRE, 'denoise prepass'); P.atrous = program(VS_FULL, FS_ATROUS, 'denoise filter'); P.sensor = program(VS_FULL, FS_SENSOR3D, 'floor sensor');
     P.resolve = program(VS_FULL, FS_RESOLVE, 'bloom resolve'); P.display = program(VS_FULL, FS_DISPLAY3D, 'display 3D');
@@ -1585,7 +1588,7 @@ const Mode3D = (() => {
       if (!Lock.can('focus')) return;
       const r = rayAt(x, y), hit = pick(x, y), fp = floorPoint(x, y); let t = hit ? hit.t : fp ? fp[2] : null; if (t == null) return;
       S.focus = clamp(t * v3.dot(r.d, r.cam.f), 1, 30); C.focus.set(S.focus); if (S.aperture === 0 && Lock.can('aperture')) { S.aperture = 0.06; C.aperture.set(0.06); }
-      touchCam(); toast('Focus set to ' + S.focus.toFixed(1));
+      touchCam(); toast('초점 거리 설정: ' + S.focus.toFixed(1));
     },
     key(e) { if (e.key === 'Escape' && Lock.can('3d.select')) select(null); }
   };
@@ -1604,57 +1607,57 @@ const Mode3D = (() => {
     const b = bounds().find(b => b.key === S.sel), pts = ringPath(ctx, cam, b.c[0], b.c[2], b.ring * 1.22); if (!pts) return;
     ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 3; ctx.stroke(); ctx.strokeStyle = 'rgba(255,138,60,.95)'; ctx.lineWidth = 1.25; ctx.stroke();
     const lo = pts.reduce((m, p) => p[1] > m[1] ? p : m, pts[0]);
-    ctx.font = '600 11.5px "Avenir Next",Avenir,"Segoe UI",sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillText(NAMES[S.sel], lo[0] + 1, lo[1] + 17); ctx.fillStyle = '#ece7db'; ctx.fillText(NAMES[S.sel], lo[0], lo[1] + 16);
+    ctx.font = '600 11.5px "Avenir Next",Avenir,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillText(NAMES[S.sel], lo[0] + 1, lo[1] + 17); ctx.fillStyle = '#ece7db'; ctx.fillText(NAMES[S.sel], lo[0], lo[1] + 16);
   }
 
   /* ---- panel ---- */
   const L = () => S.lights[S.li];
-  const aimOptions = () => [...OBJS.filter(o => S.objs[o.key].on && o.key !== 'screen').map(o => ({ v: o.key, label: o.name })), { v: 'center', label: 'Centre' }];
+  const aimOptions = () => [...OBJS.filter(o => S.objs[o.key].on && o.key !== 'screen').map(o => ({ v: o.key, label: o.name })), { v: 'center', label: '중앙' }];
   function buildPanel() {
     const root = $('#p3d');
     const deg = v => v.toFixed(0) + '°';
-    const light = Section('Light');
-    C.lsel = Seg({ key: 'l.sel', label: 'Editing', options: [0, 1, 2].map(i => ({ v: i, label: 'Light ' + (i + 1) })), value: 0, onChange: v => { S.li = v; refreshLight(); } });
-    C.lon = Toggle({ key: 'l.on', label: 'Switched on', value: true, onChange: v => { L().on = v; refreshLight(); touchScene(); } });
-    C.kind = Seg({ key: 'l.kind', label: 'Kind', options: [{ v: 0, label: 'White' }, { v: 1, label: 'Colour' }, { v: 2, label: 'Laser' }], value: 0, onChange: v => { const l = L(); l.kind = v; if (v === 2 && l.width > 1.5) l.width = 0.35; refreshLight(); touchScene(); } });
-    C.az = Slider({ key: 'l.az', label: 'Angle', min: 0, max: 360, step: 1, value: L().az, def: 180, fmt: deg, onInput: v => { L().az = v; touchScene(); moved(); } });
-    C.el = Slider({ key: 'l.el', label: 'Elevation', min: 2, max: 85, step: 0.5, value: L().el, def: 9, fmt: v => v.toFixed(1) + '°', onInput: v => { L().el = v; touchScene(); moved(); } });
-    C.width = Slider({ key: 'l.width', label: 'Beam width', min: 0.25, max: 30, log: true, value: L().width, def: 0.55, fmt: v => v.toFixed(v < 3 ? 2 : 1) + '°', onInput: v => { L().width = v; touchScene(); moved(); } });
-    C.aim = Seg({ key: 'l.aim', label: 'Aim at', options: aimOptions(), value: L().aim, onChange: v => { L().aim = v; touchScene(); } });
-    C.temp = Slider({ key: 'l.temp', label: 'Colour temperature', min: 1800, max: 12000, step: 50, value: L().temp, def: 6200, track: Color.gradient(Color.tempCSS, 1800, 12000), fmt: v => v.toFixed(0) + ' K', onInput: v => { L().temp = v; touchScene(); moved(); } });
-    C.hue = Slider({ key: 'l.hue', label: 'Colour', min: 0, max: 360, step: 1, value: L().hue, def: 0, track: 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)', fmt: deg, onInput: v => { L().hue = v; touchScene(); moved(); } });
-    C.wave = Slider({ key: 'l.wave', label: 'Wavelength', min: 400, max: 690, step: 1, value: L().wave, def: 532, track: Color.gradient(Color.waveCSS, 400, 690, 24), fmt: v => v.toFixed(0) + ' nm', onInput: v => { L().wave = v; touchScene(); moved(); } });
-    C.power = Slider({ key: 'l.power', label: 'Intensity', min: 0.1, max: 6, log: true, value: 1, def: 1, fmt: v => v.toFixed(2) + '×', onInput: v => { L().power = v; touchScene(); moved(); } });
-    C.fill = Slider({ key: 'fill', label: 'Studio fill', min: 0, max: 2, step: 0.01, value: S.fill, def: 0.5, onInput: v => { S.fill = v; touchCam(); moved(); } });
-    C.haze = Slider({ key: 'haze', label: 'Haze', min: 0, max: 1.5, step: 0.01, value: S.haze, def: 0.6, onInput: v => { const was = S.haze; S.haze = v; if (!was) touchCam(); } });
+    const light = Section('조명');
+    C.lsel = Seg({ key: 'l.sel', label: '편집 대상', options: [0, 1, 2].map(i => ({ v: i, label: '조명 ' + (i + 1) })), value: 0, onChange: v => { S.li = v; refreshLight(); } });
+    C.lon = Toggle({ key: 'l.on', label: '켜짐', value: true, onChange: v => { L().on = v; refreshLight(); touchScene(); } });
+    C.kind = Seg({ key: 'l.kind', label: '종류', options: [{ v: 0, label: '백색' }, { v: 1, label: '색' }, { v: 2, label: '레이저' }], value: 0, onChange: v => { const l = L(); l.kind = v; if (v === 2 && l.width > 1.5) l.width = 0.35; refreshLight(); touchScene(); } });
+    C.az = Slider({ key: 'l.az', label: '각도', min: 0, max: 360, step: 1, value: L().az, def: 180, fmt: deg, onInput: v => { L().az = v; touchScene(); moved(); } });
+    C.el = Slider({ key: 'l.el', label: '고도', min: 2, max: 85, step: 0.5, value: L().el, def: 9, fmt: v => v.toFixed(1) + '°', onInput: v => { L().el = v; touchScene(); moved(); } });
+    C.width = Slider({ key: 'l.width', label: '빔 너비', min: 0.25, max: 30, log: true, value: L().width, def: 0.55, fmt: v => v.toFixed(v < 3 ? 2 : 1) + '°', onInput: v => { L().width = v; touchScene(); moved(); } });
+    C.aim = Seg({ key: 'l.aim', label: '조준 대상', options: aimOptions(), value: L().aim, onChange: v => { L().aim = v; touchScene(); } });
+    C.temp = Slider({ key: 'l.temp', label: '색온도', min: 1800, max: 12000, step: 50, value: L().temp, def: 6200, track: Color.gradient(Color.tempCSS, 1800, 12000), fmt: v => v.toFixed(0) + ' K', onInput: v => { L().temp = v; touchScene(); moved(); } });
+    C.hue = Slider({ key: 'l.hue', label: '색', min: 0, max: 360, step: 1, value: L().hue, def: 0, track: 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)', fmt: deg, onInput: v => { L().hue = v; touchScene(); moved(); } });
+    C.wave = Slider({ key: 'l.wave', label: '파장', min: 400, max: 690, step: 1, value: L().wave, def: 532, track: Color.gradient(Color.waveCSS, 400, 690, 24), fmt: v => v.toFixed(0) + ' nm', onInput: v => { L().wave = v; touchScene(); moved(); } });
+    C.power = Slider({ key: 'l.power', label: '세기', min: 0.1, max: 6, log: true, value: 1, def: 1, fmt: v => v.toFixed(2) + '×', onInput: v => { L().power = v; touchScene(); moved(); } });
+    C.fill = Slider({ key: 'fill', label: '스튜디오 보조광', min: 0, max: 2, step: 0.01, value: S.fill, def: 0.5, onInput: v => { S.fill = v; touchCam(); moved(); } });
+    C.haze = Slider({ key: 'haze', label: '안개', min: 0, max: 1.5, step: 0.01, value: S.haze, def: 0.6, onInput: v => { const was = S.haze; S.haze = v; if (!was) touchCam(); } });
     light.add(C.lsel, C.lon, C.kind, C.az, C.el, C.width, C.aim, C.temp, C.hue, C.wave, C.power, C.fill, C.haze); panelEls.light = light;
 
-    const glass = Section('Glass');
-    C.disp = Slider({ key: 'disp', label: 'Dispersion', min: 0, max: 1, step: 0.01, value: S.disp, def: 0.5, fmt: v => v === 0 ? 'Off' : (v * DISP_MAX / 0.0042).toFixed(1) + '× crown', onInput: v => { S.disp = v; touchScene(); moved(); } });
-    C.ior = Slider({ key: 'ior', label: 'Refractive index', min: 1.1, max: 2.4, step: 0.005, value: S.ior, def: 1.5, fmt: v => v.toFixed(3), onInput: v => { S.ior = v; touchScene(); moved(); } });
-    C.tint = Swatches({ key: 'tint', label: 'Tint', colors: TINTS, value: 0, onChange: i => { tintTargets().forEach(k => { const o = S.objs[k]; o.tint = i; if (i && !o.dens) o.dens = 0.6; }); refreshSelection(); touchScene(); } });
-    C.dens = Slider({ key: 'dens', label: 'Tint density', min: 0, max: 3, step: 0.01, value: 0.6, def: 0.6, onInput: v => { tintTargets().forEach(k => { S.objs[k].dens = v; }); touchScene(); moved(); } });
+    const glass = Section('유리');
+    C.disp = Slider({ key: 'disp', label: '분산', min: 0, max: 1, step: 0.01, value: S.disp, def: 0.5, fmt: v => v === 0 ? '끔' : (v * DISP_MAX / 0.0042).toFixed(1) + '× 크라운', onInput: v => { S.disp = v; touchScene(); moved(); } });
+    C.ior = Slider({ key: 'ior', label: '굴절률', min: 1.1, max: 2.4, step: 0.005, value: S.ior, def: 1.5, fmt: v => v.toFixed(3), onInput: v => { S.ior = v; touchScene(); moved(); } });
+    C.tint = Swatches({ key: 'tint', label: '색조', colors: TINTS, value: 0, onChange: i => { tintTargets().forEach(k => { const o = S.objs[k]; o.tint = i; if (i && !o.dens) o.dens = 0.6; }); refreshSelection(); touchScene(); } });
+    C.dens = Slider({ key: 'dens', label: '색조 농도', min: 0, max: 3, step: 0.01, value: 0.6, def: 0.6, onInput: v => { tintTargets().forEach(k => { S.objs[k].dens = v; }); touchScene(); moved(); } });
     glass.add(C.disp, C.ior, C.tint, C.dens); panelEls.glass = glass;
 
-    const scene = Section('Objects');
-    C.vis = Chips({ key: 'vis', label: 'In the scene', items: OBJS.map(o => ({ k: o.key, label: o.name })), onToggle: k => { const o = S.objs[k]; o.on = !o.on; if (!o.on && S.sel === k) S.sel = null; refreshVis(); refreshSelection(); touchScene(); } });
-    C.rot = Slider({ key: 'rot', label: 'Rotation', min: -180, max: 180, step: 1, value: 0, def: 0, fmt: deg, onInput: v => { if (S.sel) { S.objs[S.sel].rot = v; touchScene(); moved(); } } });
-    C.metal = Swatches({ key: 'metal', label: 'Metal', colors: METALS, value: 0, onChange: i => { S.objs.ring.metal = i; touchScene(); } });
-    panelEls.note = el('div', 'note', 'Click an object in the scene to select it. Drag it across the floor, or hold Shift and drag to turn it.');
-    panelEls.dia = el('div', 'note', 'Diamond keeps its own refractive index (2.42) and dispersion whatever the glass sliders say.');
+    const scene = Section('물체');
+    C.vis = Chips({ key: 'vis', label: '장면 속 물체', items: OBJS.map(o => ({ k: o.key, label: o.name })), onToggle: k => { const o = S.objs[k]; o.on = !o.on; if (!o.on && S.sel === k) S.sel = null; refreshVis(); refreshSelection(); touchScene(); } });
+    C.rot = Slider({ key: 'rot', label: '회전', min: -180, max: 180, step: 1, value: 0, def: 0, fmt: deg, onInput: v => { if (S.sel) { S.objs[S.sel].rot = v; touchScene(); moved(); } } });
+    C.metal = Swatches({ key: 'metal', label: '금속', colors: METALS, value: 0, onChange: i => { S.objs.ring.metal = i; touchScene(); } });
+    panelEls.note = el('div', 'note', '장면에서 물체를 클릭해 선택하세요. 바닥 위로 끌어 옮기거나, Shift를 누른 채 끌어 돌릴 수 있습니다.');
+    panelEls.dia = el('div', 'note', '다이아몬드는 유리 슬라이더와 상관없이 자체 굴절률(2.42)과 분산을 유지합니다.');
     scene.add(C.vis, panelEls.note, C.rot, C.metal, panelEls.dia); panelEls.obj = scene;
 
-    const lens = Section('Camera');
-    C.aperture = Slider({ key: 'aperture', label: 'Aperture', min: 0, max: 0.3, step: 0.002, value: S.aperture, def: 0, fmt: v => v === 0 ? 'Pinhole' : 'f/' + (0.9 / v).toFixed(1), onInput: v => { S.aperture = v; touchCam(); moved(); } });
-    C.focus = Slider({ key: 'focus', label: 'Focus distance', min: 1.5, max: 20, step: 0.05, value: S.focus, def: 9, fmt: v => v.toFixed(2), onInput: v => { S.focus = v; touchCam(); moved(); } });
+    const lens = Section('카메라');
+    C.aperture = Slider({ key: 'aperture', label: '조리개', min: 0, max: 0.3, step: 0.002, value: S.aperture, def: 0, fmt: v => v === 0 ? '핀홀' : 'f/' + (0.9 / v).toFixed(1), onInput: v => { S.aperture = v; touchCam(); moved(); } });
+    C.focus = Slider({ key: 'focus', label: '초점 거리', min: 1.5, max: 20, step: 0.05, value: S.focus, def: 9, fmt: v => v.toFixed(2), onInput: v => { S.focus = v; touchCam(); moved(); } });
     lens.add(C.aperture, C.focus);
 
-    const render = Section('Render');
-    C.bounces = Slider({ key: 'bounces', label: 'Bounces', min: 2, max: 16, step: 1, value: S.bounces, def: 8, fmt: v => v.toFixed(0), onInput: v => { S.bounces = v; touchCam(); } });
-    C.exposure = Slider({ key: 'exposure', label: 'Exposure', min: -4, max: 7, step: 0.05, value: S.exposure, def: 0, fmt: v => (v > 0 ? '+' : '') + v.toFixed(2) + ' EV', onInput: v => { S.exposure = v; } });
-    C.res = Seg({ key: 'res', label: 'Resolution when still', options: [{ v: 0.5, label: '50%' }, { v: 0.75, label: '75%' }, { v: 1, label: '100%' }], value: S.res, onChange: v => { S.res = v; } });
-    C.denoise = Toggle({ key: 'denoise', label: 'Denoise', value: S.denoise, onChange: v => { S.denoise = v; } });
-    C.raw = Toggle({ key: 'raw', label: 'Show raw samples', value: S.raw, onChange: v => { S.raw = v; } });
+    const render = Section('렌더링');
+    C.bounces = Slider({ key: 'bounces', label: '반사 횟수', min: 2, max: 16, step: 1, value: S.bounces, def: 8, fmt: v => v.toFixed(0), onInput: v => { S.bounces = v; touchCam(); } });
+    C.exposure = Slider({ key: 'exposure', label: '노출', min: -4, max: 7, step: 0.05, value: S.exposure, def: 0, fmt: v => (v > 0 ? '+' : '') + v.toFixed(2) + ' EV', onInput: v => { S.exposure = v; } });
+    C.res = Seg({ key: 'res', label: '정지 시 해상도', options: [{ v: 0.5, label: '50%' }, { v: 0.75, label: '75%' }, { v: 1, label: '100%' }], value: S.res, onChange: v => { S.res = v; } });
+    C.denoise = Toggle({ key: 'denoise', label: '노이즈 제거', value: S.denoise, onChange: v => { S.denoise = v; } });
+    C.raw = Toggle({ key: 'raw', label: '원본 샘플 보기', value: S.raw, onChange: v => { S.raw = v; } });
     render.add(C.bounces, C.exposure, C.res, C.denoise, C.raw);
     root.append(light, glass, scene, lens, render);
     refreshPanel();
@@ -1669,10 +1672,10 @@ const Mode3D = (() => {
   function refreshVis() { C.vis.set(k => S.objs[k].on); C.aim.options(aimOptions()); C.aim.set(L().aim); }
   function refreshSelection() {
     const k = S.sel, o = k ? S.objs[k] : null, isGlass = k && GLASS.includes(k);
-    panelEls.obj.sub(k ? NAMES[k] + ' selected' : ''); panelEls.note.style.display = k ? 'none' : '';
+    panelEls.obj.sub(k ? NAMES[k] + ' 선택됨' : ''); panelEls.note.style.display = k ? 'none' : '';
     C.rot.style.display = k && TURNS.includes(k) ? '' : 'none'; if (o) C.rot.set(o.rot);
     C.metal.style.display = k === 'ring' ? '' : 'none'; C.metal.set(S.objs.ring.metal); panelEls.dia.style.display = k === 'diamond' ? '' : 'none';
-    panelEls.glass.sub(isGlass ? NAMES[k] + ' only' : 'All glass');
+    panelEls.glass.sub(isGlass ? NAMES[k] + '만' : '모든 유리');
     const ts = tintTargets().map(g => S.objs[g]);
     C.tint.set(ts.length && ts.every(t => t.tint === ts[0].tint) ? ts[0].tint : -1); C.dens.set(ts.length && ts[0].dens || 0.6);
   }
@@ -1697,10 +1700,10 @@ const Mode3D = (() => {
   function restore(str) { Object.assign(S, JSON.parse(str)); S.sel = null; S.target = null; refreshPanel(); touchScene(); }
 
   return {
-    id: '3d', title: 'Path tracer', S, C, init, resize, update, display, overlay, Pointer, applyPreset, applyState, snapshot, restore,
+    id: '3d', title: '패스 트레이서', S, C, init, resize, update, display, overlay, Pointer, applyPreset, applyState, snapshot, restore,
     presets: PRESETS, get preset() { return S.preset; }, dirty: touchCam, touch: touchScene, refresh: refreshPanel, select,
-    stats: () => ({ v: spp >= SPP_CAP ? spp + ' ✓' : String(spp), l: 'samples per pixel', scale }),
-    hint: 'Drag to orbit, scroll or pinch to zoom, right-drag to pan. Click an object to select it and drag it across the floor. Double-click to focus.',
+    stats: () => ({ v: spp >= SPP_CAP ? spp + ' ✓' : String(spp), l: '픽셀당 샘플 수', scale }),
+    hint: '끌어서 회전, 스크롤이나 핀치로 확대/축소, 오른쪽 버튼 드래그로 이동. 물체를 클릭해 선택하고 바닥 위로 끌어 옮기세요. 더블클릭하면 초점이 맞춰집니다.',
     dims: { PR_IN, PR_H, SPH_R, CR_R, LIGHT_DIST }, depthOf: k => { const cam = camera(), b = bounds().find(b => b.key === k); return b ? v3.dot(v3.sub(b.c, cam.pos), cam.f) : 0; },
     canUndo: false, shotOverlay: false, targetRead: () => targetRead, spp: () => spp, photons: () => photons, names: NAMES,
     debug: () => ({ spp, photons, hazeFrames, scale, sw, sh, burst, sel: S.sel, dnS, target: targetRead }), project: p => project(p, camera()), objCentre: k => { const b = bounds().find(b => b.key === k); return b ? b.c : null; }
@@ -1836,21 +1839,21 @@ void main(){
 const Mode2D = (() => {
   const GLASS_DEF = { ior: 1.52, disp: 0.3, tint: 0, dens: 1 };
   const TYPES = {
-    lens: { name: 'Convex lens', mat: 0, def: { h: 110, curv: 0.55, thick: 8, ...GLASS_DEF } },
-    clens: { name: 'Concave lens', mat: 0, def: { h: 110, curv: 0.55, thick: 14, ...GLASS_DEF } },
-    prism: { name: 'Prism', mat: 0, def: { r: 105, apex: 60, ...GLASS_DEF } },
-    block: { name: 'Glass block', mat: 0, def: { w: 120, h: 55, ...GLASS_DEF } },
-    ball: { name: 'Glass ball', mat: 0, def: { r: 80, ...GLASS_DEF } },
-    fiber: { name: 'Glass strip', mat: 0, def: { w: 34, lead: 120, R: 170, bend: 60, ...GLASS_DEF, disp: 0.1 } },
-    mirror: { name: 'Flat mirror', mat: 1, def: { len: 220 } },
-    cmirror: { name: 'Curved mirror', mat: 1, def: { h: 120, curv: 0.5 } },
-    wall: { name: 'Absorbing wall', mat: 2, def: { len: 220 } },
-    diffuser: { name: 'Diffuse surface', mat: 3, def: { len: 220, albedo: 0.75 } },
-    sensor: { name: 'Light detector', mat: 4, def: { len: 120 } },
-    laser: { name: 'Laser', light: 0, gain: 1, def: { power: 1, temp: 6500, width: 5 } },
-    flash: { name: 'Flashlight', light: 1, gain: 2.5, def: { power: 1, temp: 5200, width: 36, spread: 26 } },
-    point: { name: 'Point light', light: 2, gain: 7, def: { power: 1, temp: 4200 } },
-    mono: { name: 'Mono laser', light: 3, gain: 1, def: { power: 1, wave: 532, width: 5 } }
+    lens: { name: '볼록 렌즈', mat: 0, def: { h: 110, curv: 0.55, thick: 8, ...GLASS_DEF } },
+    clens: { name: '오목 렌즈', mat: 0, def: { h: 110, curv: 0.55, thick: 14, ...GLASS_DEF } },
+    prism: { name: '프리즘', mat: 0, def: { r: 105, apex: 60, ...GLASS_DEF } },
+    block: { name: '유리 블록', mat: 0, def: { w: 120, h: 55, ...GLASS_DEF } },
+    ball: { name: '유리 공', mat: 0, def: { r: 80, ...GLASS_DEF } },
+    fiber: { name: '유리 띠', mat: 0, def: { w: 34, lead: 120, R: 170, bend: 60, ...GLASS_DEF, disp: 0.1 } },
+    mirror: { name: '평면 거울', mat: 1, def: { len: 220 } },
+    cmirror: { name: '곡면 거울', mat: 1, def: { h: 120, curv: 0.5 } },
+    wall: { name: '흡수 벽', mat: 2, def: { len: 220 } },
+    diffuser: { name: '확산면', mat: 3, def: { len: 220, albedo: 0.75 } },
+    sensor: { name: '광 검출기', mat: 4, def: { len: 120 } },
+    laser: { name: '레이저', light: 0, gain: 1, def: { power: 1, temp: 6500, width: 5 } },
+    flash: { name: '손전등', light: 1, gain: 2.5, def: { power: 1, temp: 5200, width: 36, spread: 26 } },
+    point: { name: '점광원', light: 2, gain: 7, def: { power: 1, temp: 4200 } },
+    mono: { name: '단색 레이저', light: 3, gain: 1, def: { power: 1, wave: 532, width: 5 } }
   };
   const ICON = {
     select: '<path d="M5 2.5v13l3.4-3 2.2 5 1.9-.8-2.2-5H15z"/>',
@@ -1870,8 +1873,8 @@ const Mode2D = (() => {
     mono: '<rect x="2" y="7.5" width="6" height="5"/><path d="M9.5 10H18" stroke="#5fe08a" stroke-width="2"/>',
     sensor: '<path d="M4 14h12" stroke-width="2.6"/><path d="M6.5 11a3.5 3.5 0 0 1 7 0"/><path d="M10 11 12.2 8.6"/>'
   };
-  const TOOLS = [['select', 'Select and move (V)'], null, ['lens', 'Convex lens'], ['clens', 'Concave lens'], ['prism', 'Prism'], ['block', 'Glass block'], ['ball', 'Glass ball'], ['fiber', 'Curved glass strip'], null,
-    ['mirror', 'Flat mirror'], ['cmirror', 'Curved mirror'], ['wall', 'Absorbing wall'], ['diffuser', 'Diffuse surface'], ['sensor', 'Light detector'], null, ['laser', 'White laser'], ['flash', 'Flashlight'], ['point', 'Point light'], ['mono', 'Mono laser']];
+  const TOOLS = [['select', '선택 및 이동 (V)'], null, ['lens', '볼록 렌즈'], ['clens', '오목 렌즈'], ['prism', '프리즘'], ['block', '유리 블록'], ['ball', '유리 공'], ['fiber', '휘어진 유리 띠'], null,
+    ['mirror', '평면 거울'], ['cmirror', '곡면 거울'], ['wall', '흡수 벽'], ['diffuser', '확산면'], ['sensor', '광 검출기'], null, ['laser', '백색 레이저'], ['flash', '손전등'], ['point', '점광원'], ['mono', '단색 레이저']];
 
   const S = { objs: [], sel: null, tool: 'select', view: { cx: 0, cy: 0, zoom: 1 }, rays: 60000, bounces: 12, exposure: 0, res: 0.75, preset: 0 };
   let nextId = 1, P = {}, T = {}, F = {}, C = {}, panelEls = {};
@@ -2004,7 +2007,7 @@ const Mode2D = (() => {
     clearTarget(F.avg); scale = -1; dirty = true;
   }
   // what a detector saw: share of all emitted light, and its colour
-  const readText = r => (r[3] < 0.0005 ? 'No light is reaching this detector.' : 'Receiving ' + (r[3] * 100).toFixed(r[3] < 0.1 ? 1 : 0) + '% of the light on the table.');
+  const readText = r => (r[3] < 0.0005 ? '이 검출기에 도달하는 빛이 없습니다.' : '수신 중: ' + (r[3] * 100).toFixed(r[3] < 0.1 ? 1 : 0) + '% (테이블 위 전체 빛 대비)');
   const readCSS = r => { const c = Color.fix([r[0], r[1], r[2]]), m = Math.max(c[0], c[1], c[2], 1e-9); return 'rgb(' + c.map(v => Math.round(255 * Math.pow(v / m, 1 / 2.2))).join(',') + ')'; };
   const norm = () => Math.pow(2, S.exposure) * BRIGHT * powerTotal * zp() * Shell.pr * scale;
 
@@ -2158,8 +2161,8 @@ const Mode2D = (() => {
   function duplicate() { const o = sel(); if (!o || !Lock.can('2d.duplicate') || !room(o.type)) return; const c = JSON.parse(JSON.stringify(o)); c.id = nextId++; c.x += 30 / zp() * 0.6; c.y += 30 / zp() * 0.6; S.objs.push(c); S.sel = c.id; touch(); commit(); buildSel(); }
   const LINEAR = ['mirror', 'wall', 'diffuser', 'sensor'], APERTURE = ['lens', 'clens', 'cmirror'];
   function room(type) { // the GPU scene has fixed capacity
-    if (TYPES[type].light != null) { if (S.objs.filter(isLight).length >= MAXL) { toast('The table holds up to ' + MAXL + ' lights'); return false; } }
-    else if (primN > MAXP - 12) { toast('The table is full. Remove an object to add another'); return false; }
+    if (TYPES[type].light != null) { if (S.objs.filter(isLight).length >= MAXL) { toast('테이블에는 조명을 최대 ' + MAXL + '개까지 둘 수 있습니다'); return false; } }
+    else if (primN > MAXP - 12) { toast('테이블이 가득 찼습니다. 다른 물체를 추가하려면 하나를 지우세요'); return false; }
     return true;
   }
   const Pointer = {
@@ -2211,7 +2214,7 @@ const Mode2D = (() => {
       if (mod && k === 'z') { e.preventDefault(); if (Lock.can('2d.undo')) e.shiftKey ? redo() : undo(); }
       else if (mod && k === 'y') { e.preventDefault(); if (Lock.can('2d.undo')) redo(); }
       else if (mod && k === 'd') { e.preventDefault(); duplicate(); }
-      else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); remove(); }
+      else if (e.key === 'Backspace' || e.key === '삭제') { e.preventDefault(); remove(); }
       else if (e.key === 'Escape') { setTool('select'); select(null); }
       else if (k === 'v' && !mod) setTool('select');
       else if (e.key.startsWith('Arrow') && sel() && can('move', sel())) { e.preventDefault(); const o = sel(), st = (e.shiftKey ? 10 : 1) / zp(); o.x += e.key === 'ArrowRight' ? st : e.key === 'ArrowLeft' ? -st : 0; o.y += e.key === 'ArrowDown' ? st : e.key === 'ArrowUp' ? -st : 0; touch(); commit(); }
@@ -2228,99 +2231,99 @@ const Mode2D = (() => {
   }
   function buildPanel() {
     const root = $('#p2d');
-    panelEls.sel = Section('Selection');
-    const table = Section('Light table');
-    C.rays = Slider({ key: 'rays', label: 'Rays per frame', min: 8000, max: 600000, log: true, step: 1000, value: S.rays, def: 60000, fmt: v => v >= 1e5 ? (v / 1000).toFixed(0) + 'k' : (v / 1000).toFixed(0) + 'k', onInput: v => { S.rays = v; } });
-    C.bounces = Slider({ key: 'bounces2', label: 'Bounce limit', min: 1, max: 40, step: 1, value: S.bounces, def: 12, fmt: v => v.toFixed(0), onInput: v => { S.bounces = v; dirty = true; } });
-    C.exposure = Slider({ key: 'exposure2', label: 'Exposure', min: -5, max: 6, step: 0.05, value: S.exposure, def: 0, fmt: v => (v > 0 ? '+' : '') + v.toFixed(2) + ' EV', onInput: v => { S.exposure = v; } });
-    C.res = Seg({ key: 'res2', label: 'Resolution when still', options: [{ v: 0.5, label: '50%' }, { v: 0.75, label: '75%' }, { v: 1, label: '100%' }], value: S.res, onChange: v => { S.res = v; } });
+    panelEls.sel = Section('선택');
+    const table = Section('라이트 테이블');
+    C.rays = Slider({ key: 'rays', label: '프레임당 광선 수', min: 8000, max: 600000, log: true, step: 1000, value: S.rays, def: 60000, fmt: v => v >= 1e5 ? (v / 1000).toFixed(0) + 'k' : (v / 1000).toFixed(0) + 'k', onInput: v => { S.rays = v; } });
+    C.bounces = Slider({ key: 'bounces2', label: '반사 한도', min: 1, max: 40, step: 1, value: S.bounces, def: 12, fmt: v => v.toFixed(0), onInput: v => { S.bounces = v; dirty = true; } });
+    C.exposure = Slider({ key: 'exposure2', label: '노출', min: -5, max: 6, step: 0.05, value: S.exposure, def: 0, fmt: v => (v > 0 ? '+' : '') + v.toFixed(2) + ' EV', onInput: v => { S.exposure = v; } });
+    C.res = Seg({ key: 'res2', label: '정지 시 해상도', options: [{ v: 0.5, label: '50%' }, { v: 0.75, label: '75%' }, { v: 1, label: '100%' }], value: S.res, onChange: v => { S.res = v; } });
     table.add(C.rays, C.bounces, C.exposure, C.res);
-    const scene = Section('Table');
-    scene.add(Buttons([{ key: '+', label: 'Fit view', fn: fitView }, { key: 'clear', label: 'Clear table', fn: () => { S.objs = []; S.sel = null; touch(); commit(); buildSel(); } }]),
-      el('div', 'note', 'Pick a tool, then click to place or drag to draw. Drag empty space to pan, scroll or pinch to zoom. <kbd>⌫</kbd> deletes, <kbd>⌘Z</kbd> undoes, <kbd>⌘D</kbd> duplicates, arrow keys nudge.'));
+    const scene = Section('테이블');
+    scene.add(Buttons([{ key: '+', label: '화면 맞춤', fn: fitView }, { key: 'clear', label: '테이블 비우기', fn: () => { S.objs = []; S.sel = null; touch(); commit(); buildSel(); } }]),
+      el('div', 'note', '도구를 고른 뒤 클릭해 놓거나 끌어서 그리세요. 빈 곳을 끌면 이동, 스크롤이나 핀치로 확대/축소합니다. <kbd>⌫</kbd> 삭제, <kbd>⌘Z</kbd> 실행 취소, <kbd>⌘D</kbd> 복제, 방향키로 미세 이동.'));
     root.append(panelEls.sel, table, scene); buildSel();
   }
   let selCtl = {};
   function buildSel() {
     const sec = panelEls.sel, o = sel(); while (sec.children.length > 1) sec.lastChild.remove(); selCtl = {};
-    if (!o) { sec.sub('None'); sec.add(el('div', 'note', 'Select an object to edit its glass, shape or light settings.')); return; }
+    if (!o) { sec.sub('없음'); sec.add(el('div', 'note', '물체를 선택하면 유리, 모양, 조명 설정을 편집할 수 있습니다.')); return; }
     const ty = TYPES[o.type]; sec.sub(ty.name);
     const keyOf = k => 'sel.' + k + (o.tag && Lock.allow.has('sel.' + k + ':#' + o.tag) ? ':#' + o.tag : '');
     const add = (key, opt) => { const c = Slider(Object.assign({ key: keyOf(key), value: o[key], onInput: v => { o[key] = v; touch(); }, onCommit: commit }, opt)); selCtl[key] = { c, toUI: opt.toUI }; if (opt.toUI) c.set(opt.toUI(o[key])); sec.add(c); return c; };
     if (ty.light != null) {
-      add('power', { label: 'Intensity', min: 0.1, max: 12, log: true, def: 1, fmt: v => v.toFixed(2) + '×' });
-      if (ty.light === 3) add('wave', { label: 'Wavelength', min: 380, max: 700, step: 1, def: 532, track: Color.gradient(Color.waveCSS, 380, 700, 24), fmt: v => v.toFixed(0) + ' nm' });
-      else add('temp', { label: 'Colour temperature', min: 1800, max: 12000, step: 50, def: ty.def.temp, track: Color.gradient(Color.tempCSS, 1800, 12000), fmt: v => v.toFixed(0) + ' K' });
-      if (ty.light !== 2) add('width', { label: 'Beam width', min: 1, max: ty.light === 1 ? 500 : 40, log: true, def: ty.def.width, fmt: v => v.toFixed(v < 10 ? 1 : 0) });
-      if (ty.light === 1) add('spread', { label: 'Cone spread', min: 0, max: 120, step: 0.5, def: 26, fmt: v => v === 0 ? 'Collimated' : v.toFixed(1) + '°' });
+      add('power', { label: '세기', min: 0.1, max: 12, log: true, def: 1, fmt: v => v.toFixed(2) + '×' });
+      if (ty.light === 3) add('wave', { label: '파장', min: 380, max: 700, step: 1, def: 532, track: Color.gradient(Color.waveCSS, 380, 700, 24), fmt: v => v.toFixed(0) + ' nm' });
+      else add('temp', { label: '색온도', min: 1800, max: 12000, step: 50, def: ty.def.temp, track: Color.gradient(Color.tempCSS, 1800, 12000), fmt: v => v.toFixed(0) + ' K' });
+      if (ty.light !== 2) add('width', { label: '빔 너비', min: 1, max: ty.light === 1 ? 500 : 40, log: true, def: ty.def.width, fmt: v => v.toFixed(v < 10 ? 1 : 0) });
+      if (ty.light === 1) add('spread', { label: '원뿔 퍼짐', min: 0, max: 120, step: 0.5, def: 26, fmt: v => v === 0 ? '평행광' : v.toFixed(1) + '°' });
     }
     if (ty.mat === 0) {
-      add('ior', { label: 'Refractive index', min: 1.05, max: 2.5, step: 0.005, def: 1.52, fmt: v => v.toFixed(3) });
-      add('disp', { label: 'Dispersion', min: 0, max: 1, step: 0.01, def: 0.3, fmt: v => v === 0 ? 'Off' : (v * DISP_MAX / 0.0042).toFixed(1) + '× crown' });
-      sec.add(Swatches({ key: keyOf('tint'), label: 'Tint', colors: TINTS, value: o.tint || 0, onChange: i => { o.tint = i; touch(); commit(); } }));
-      add('dens', { label: 'Tint density', min: 0, max: 4, step: 0.02, def: 1 });
+      add('ior', { label: '굴절률', min: 1.05, max: 2.5, step: 0.005, def: 1.52, fmt: v => v.toFixed(3) });
+      add('disp', { label: '분산', min: 0, max: 1, step: 0.01, def: 0.3, fmt: v => v === 0 ? '끔' : (v * DISP_MAX / 0.0042).toFixed(1) + '× 크라운' });
+      sec.add(Swatches({ key: keyOf('tint'), label: '색조', colors: TINTS, value: o.tint || 0, onChange: i => { o.tint = i; touch(); commit(); } }));
+      add('dens', { label: '색조 농도', min: 0, max: 4, step: 0.02, def: 1 });
     }
-    if (o.type === 'lens' || o.type === 'clens' || o.type === 'cmirror') add('curv', { label: 'Curvature', min: 0.05, max: 0.97, step: 0.005, def: ty.def.curv });
-    if (o.type === 'lens' || o.type === 'clens') add('thick', { label: o.type === 'lens' ? 'Edge thickness' : 'Centre thickness', min: 0, max: 80, step: 0.5, def: ty.def.thick, fmt: v => v.toFixed(1) });
-    if (o.type === 'prism') add('apex', { label: 'Apex angle', min: 20, max: 120, step: 1, def: 60, fmt: v => v.toFixed(0) + '°' });
-    if (o.type === 'sensor') { panelEls.read = el('div', 'note', readText(sensRead[o.id] || [0, 0, 0, 0])); sec.add(panelEls.read); add('len', { label: 'Length', min: 10, max: 600, step: 1, def: 120, fmt: v => v.toFixed(0) }); }
-    if (o.type === 'block') { add('w', { label: 'Half width', min: 10, max: 500, step: 1, def: 120, fmt: v => v.toFixed(0) }); add('h', { label: 'Half height', min: 5, max: 300, step: 1, def: 55, fmt: v => v.toFixed(0) }); }
-    if (o.type === 'fiber') { add('bend', { label: 'Bend', min: 0, max: 110, step: 1, def: 60, fmt: v => v.toFixed(0) + '°' }); add('w', { label: 'Strip width', min: 8, max: 90, step: 1, def: 34, fmt: v => v.toFixed(0) }); }
-    if (o.type === 'diffuser') add('albedo', { label: 'Reflectance', min: 0.05, max: 1, step: 0.01, def: 0.75 });
-    if (o.type !== 'point' && o.type !== 'ball') add('rot', { label: 'Rotation', min: -180, max: 180, step: 1, def: 0, fmt: v => v.toFixed(0) + '°', toUI: r => ((r / DEG % 360) + 540) % 360 - 180, onInput: v => { o.rot = v * DEG; touch(); } });
-    if (ty.light == null) add('s', { label: 'Size', min: 0.15, max: 8, log: true, def: 1, fmt: v => (v * 100).toFixed(0) + '%' });
-    sec.add(Buttons([{ key: '2d.duplicate', label: 'Duplicate', fn: duplicate }, { key: can('delete', o) ? '+' : '2d.delete', label: 'Delete', fn: remove }])); Lock.paint();
+    if (o.type === 'lens' || o.type === 'clens' || o.type === 'cmirror') add('curv', { label: '곡률', min: 0.05, max: 0.97, step: 0.005, def: ty.def.curv });
+    if (o.type === 'lens' || o.type === 'clens') add('thick', { label: o.type === 'lens' ? '가장자리 두께' : '중앙 두께', min: 0, max: 80, step: 0.5, def: ty.def.thick, fmt: v => v.toFixed(1) });
+    if (o.type === 'prism') add('apex', { label: '꼭지각', min: 20, max: 120, step: 1, def: 60, fmt: v => v.toFixed(0) + '°' });
+    if (o.type === 'sensor') { panelEls.read = el('div', 'note', readText(sensRead[o.id] || [0, 0, 0, 0])); sec.add(panelEls.read); add('len', { label: '길이', min: 10, max: 600, step: 1, def: 120, fmt: v => v.toFixed(0) }); }
+    if (o.type === 'block') { add('w', { label: '절반 너비', min: 10, max: 500, step: 1, def: 120, fmt: v => v.toFixed(0) }); add('h', { label: '절반 높이', min: 5, max: 300, step: 1, def: 55, fmt: v => v.toFixed(0) }); }
+    if (o.type === 'fiber') { add('bend', { label: '굽힘', min: 0, max: 110, step: 1, def: 60, fmt: v => v.toFixed(0) + '°' }); add('w', { label: '띠 너비', min: 8, max: 90, step: 1, def: 34, fmt: v => v.toFixed(0) }); }
+    if (o.type === 'diffuser') add('albedo', { label: '반사율', min: 0.05, max: 1, step: 0.01, def: 0.75 });
+    if (o.type !== 'point' && o.type !== 'ball') add('rot', { label: '회전', min: -180, max: 180, step: 1, def: 0, fmt: v => v.toFixed(0) + '°', toUI: r => ((r / DEG % 360) + 540) % 360 - 180, onInput: v => { o.rot = v * DEG; touch(); } });
+    if (ty.light == null) add('s', { label: '크기', min: 0.15, max: 8, log: true, def: 1, fmt: v => (v * 100).toFixed(0) + '%' });
+    sec.add(Buttons([{ key: '2d.duplicate', label: '복제', fn: duplicate }, { key: can('delete', o) ? '+' : '2d.delete', label: '삭제', fn: remove }])); Lock.paint();
   }
   function syncSel() { const o = sel(); if (!o) return; for (const k in selCtl) selCtl[k].c.set(selCtl[k].toUI ? selCtl[k].toUI(o[k]) : o[k]); }
 
   /* ---- presets ---- */
   const D2 = DEG;
   const PRESETS = [
-    { name: 'Newton’s prism', group: 'Refraction', note: 'A slit of white light enters at minimum deviation and fans into a spectrum on a screen.', exposure: 0, bounces: 8,
+    { name: '뉴턴의 프리즘', group: '굴절', note: '백색광 한 줄기가 최소 편각으로 들어와 스크린 위에서 스펙트럼으로 퍼집니다.', exposure: 0, bounces: 8,
       icon: '<path d="M11 7l8 14H3z"/><path d="M1 19l7-3"/><path d="M14 14l12 1" stroke="#ff5a5a"/><path d="M14.5 15.2 26 19" stroke="#5fd08a"/><path d="M15 16.4 26 23" stroke="#5b8cff"/>', build: () => [
       make('laser', { x: -546, y: 146, rot: -19.5 * D2, width: 7, power: 1.6, temp: 6200 }), make('prism', { x: 0, y: 10, r: 130, disp: 0.55 }),
       make('diffuser', { x: 575, y: 215, rot: 90 * D2, len: 430, albedo: 0.5 })] },
-    { name: 'Rainbow in a raindrop', group: 'Refraction', note: 'One internal reflection gives the primary bow at 42°, two give the fainter secondary at 51°.', exposure: 2.2, bounces: 10,
+    { name: '빗방울 속 무지개', group: '굴절', note: '내부 반사가 한 번이면 42°에 주무지개, 두 번이면 51°에 더 흐린 부무지개가 생깁니다.', exposure: 2.2, bounces: 10,
       icon: '<circle cx="17" cy="14" r="7"/><path d="M1 10h10l12 5-11 4"/><path d="M12 19 3 25" stroke="#ff5a5a"/><path d="M12 19l-6 8" stroke="#5b8cff"/>', build: () => [
       make('flash', { x: -650, y: -150, width: 42, spread: 0, power: 1.6, temp: 5800 }), make('flash', { x: -650, y: 150, width: 42, spread: 0, power: 1.6, temp: 5800 }),
       make('ball', { x: 190, y: 0, r: 170, ior: 1.333, disp: 0.3 })] },
-    { name: 'Fiber optic', group: 'Reflection', note: 'Light stays inside a curved glass strip by total internal reflection.', exposure: 0.4, bounces: 40,
+    { name: '광섬유', group: '반사', note: '빛이 전반사로 휘어진 유리 띠 안에 갇혀 이동합니다.', exposure: 0.4, bounces: 40,
       icon: '<path d="M1 11c7 0 7 8 13 8s6-8 13-8M1 15c5 0 6 8 13 8s8-8 13-8"/><path d="M2 13c6 0 7 8 12 8s7-8 12-8" stroke="#ffd24a"/>', build: () => {
       const f = make('fiber', { x: 40, y: 0, w: 38, lead: 150, R: 190, bend: 62, disp: 0.12 }), st = toWorld(f, ...geom(f).start);
       return [f, make('flash', { x: st[0] - 46, y: st[1], width: 14, spread: 15, power: 1.6, temp: 5600 })]; } },
-    { name: 'Telescope', group: 'Optics', note: 'A Keplerian refractor: the objective brings parallel light to a focus, the eyepiece re-collimates it.', exposure: 0.4, bounces: 8,
+    { name: '망원경', group: '광학', note: '케플러식 굴절 망원경: 대물렌즈가 평행광을 한 점에 모으고 접안렌즈가 다시 평행광으로 만듭니다.', exposure: 0.4, bounces: 8,
       icon: '<path d="M8 4c3 5 3 15 0 20-3-5-3-15 0-20zM21 9c2 3 2 7 0 10-2-3-2-7 0-10z"/><path d="M1 6h6l14 9h6M1 22h6l14-9"/>', build: () => [
       make('flash', { x: -670, y: 0, width: 250, spread: 0, power: 3, temp: 6000 }),
       make('lens', { x: -300, y: 0, h: 150, curv: 0.36, thick: 10, disp: 0.12 }), make('lens', { x: 198, y: 0, h: 58, curv: 0.48, thick: 6, disp: 0.12 }),
       make('wall', { x: -47, y: -124, rot: 10.2 * D2, len: 532 }), make('wall', { x: -47, y: 124, rot: -10.2 * D2, len: 532 })] },
-    { name: 'Concave mirror focus', group: 'Reflection', note: 'A curved mirror folds parallel rays towards one point; a spherical one misses slightly, leaving a bright cusp.', exposure: 0.5, bounces: 3,
+    { name: '오목 거울의 초점', group: '반사', note: '곡면 거울은 평행 광선을 한 점으로 모읍니다. 구면 거울은 조금 빗나가 밝은 뾰족점(커스프)을 남깁니다.', exposure: 0.5, bounces: 3,
       icon: '<path d="M22 3c5 6 5 16 0 22"/><path d="M1 7h23L9 14l15 7H1" stroke="#ffd24a"/>', build: () => [
       make('flash', { x: -640, y: 0, width: 330, spread: 0, power: 3.2, temp: 5600 }), make('cmirror', { x: 440, y: 0, rot: 180 * D2, h: 190, curv: 0.48 })] },
-    { name: 'Periscope', group: 'Reflection', note: 'Two right-angle prisms turn the beam twice. No coating needed: at 45° the glass face reflects totally.', exposure: 0.5, bounces: 8,
+    { name: '잠망경', group: '반사', note: '직각 프리즘 두 개가 빔을 두 번 꺾습니다. 코팅은 필요 없습니다. 45°에서는 유리면이 전반사하기 때문입니다.', exposure: 0.5, bounces: 8,
       icon: '<path d="M6 3h9L6 12zM22 25h-9l9-9z"/><path d="M1 7h8v14h17" stroke="#ffd24a"/>', build: () => [
       make('flash', { x: -620, y: -200, width: 46, spread: 0, power: 1.6, temp: 6000 }),
       make('prism', { x: -122.6, y: -172.6, rot: -135 * D2, r: 95, apex: 90, disp: 0.08 }), make('prism', { x: -67.8, y: 172.6, rot: 45 * D2, r: 95, apex: 90, disp: 0.08 }),
       make('wall', { x: -200, y: 0, rot: 90 * D2, len: 250 }), make('wall', { x: 10, y: 0, rot: 90 * D2, len: 250 }), make('diffuser', { x: 560, y: 200, rot: 90 * D2, len: 200, albedo: 0.5 })] },
-    { name: 'Chromatic aberration', group: 'Optics', note: 'Glass bends blue more than red, so a simple lens focuses each colour at a different distance.', exposure: 0.5, bounces: 6,
+    { name: '색수차', group: '광학', note: '유리는 파랑을 빨강보다 더 많이 꺾기 때문에, 단순한 렌즈는 색마다 다른 거리에 초점을 맺습니다.', exposure: 0.5, bounces: 6,
       icon: '<path d="M8 3c3.5 5 3.5 17 0 22-3.5-5-3.5-17 0-22z"/><path d="M1 6h7l10 8M1 22h7l10-8" stroke="#5b8cff"/><path d="M8 6l18 8M8 22l18-8" stroke="#ff5a5a"/>', build: () => [
       make('flash', { x: -640, y: 0, width: 270, spread: 0, power: 3, temp: 6000 }), make('lens', { x: -180, y: 0, h: 165, curv: 0.42, thick: 10, ior: 1.55, disp: 1 })] },
-    { name: 'Achromatic doublet', group: 'Optics', note: 'Top: one lens smears the focus into colours. Bottom: a weak flint lens behind a crown lens pulls them back together.', exposure: 0.5, bounces: 8,
+    { name: '색지움 이중 렌즈', group: '광학', note: '위: 렌즈 하나는 초점이 색으로 번집니다. 아래: 크라운 렌즈 뒤에 약한 플린트 렌즈를 두면 다시 한곳으로 모입니다.', exposure: 0.5, bounces: 8,
       icon: '<path d="M9 3c3 5 3 17 0 22-3-5-3-17 0-22z"/><path d="M12.5 3h5c-2 5-2 17 0 22h-5c2-5 2-17 0-22z"/><path d="M1 8h9l16 6M1 20h9l16-6" stroke="#ffd24a"/>', build: () => [
       make('flash', { x: -640, y: -200, width: 104, spread: 0, power: 1.6, temp: 6000 }), make('lens', { x: -220, y: -200, h: 92, curv: 0.34, thick: 8, ior: 1.52, disp: 0.8 }),
       make('flash', { x: -640, y: 200, width: 104, spread: 0, power: 1.6, temp: 6000 }), make('lens', { x: -230, y: 200, h: 92, curv: 0.62, thick: 6, ior: 1.52, disp: 0.35 }),
       make('clens', { x: -176, y: 200, h: 92, curv: 0.24, thick: 10, ior: 1.62, disp: 0.9 })] },
-    { name: 'Microscope', group: 'Optics', note: 'A strong objective forms an enlarged image of a nearby point; the eyepiece then makes its rays parallel for the eye.', exposure: 1, bounces: 8,
+    { name: '현미경', group: '광학', note: '강한 대물렌즈가 가까운 점의 확대된 상을 만들고, 접안렌즈가 그 광선을 눈에 맞게 평행하게 만듭니다.', exposure: 1, bounces: 8,
       icon: '<path d="M7 9c2 3 2 7 0 10-2-3-2-7 0-10zM20 4c3 5 3 15 0 20-3-5-3-15 0-20z"/><circle cx="2" cy="14" r="1" fill="currentColor"/><path d="M2 14l5-3 13 9h7M2 14l5 3 13-9h7" stroke="#ffd24a"/>', build: () => [
       make('flash', { x: -625, y: 0, width: 3, spread: 30, power: 1.5, temp: 5600 }), make('lens', { x: -470, y: 0, h: 70, curv: 0.7, thick: 6, disp: 0.1 }),
       make('lens', { x: 180, y: 0, h: 80, curv: 0.37, thick: 8, disp: 0.1 }), make('wall', { x: -140, y: -120, len: 700 }), make('wall', { x: -140, y: 120, len: 700 })] },
-    { name: 'Lighthouse lens', group: 'Optics', note: 'Fresnel’s idea: a small lens plus rings of prisms gather a lamp’s light into one flat beam, with a mirror behind to catch the rest.', exposure: 0.6, bounces: 8,
+    { name: '등대 렌즈', group: '광학', note: '프레넬의 아이디어: 작은 렌즈와 프리즘 고리가 램프의 빛을 하나의 평평한 빔으로 모으고, 뒤의 거울이 나머지를 받아 줍니다.', exposure: 0.6, bounces: 8,
       icon: '<circle cx="5" cy="14" r="1.5" fill="currentColor"/><path d="M13 11c1.5 2 1.5 4 0 6-1.5-2-1.5-4 0-6zM11 8l4-4v6zM11 20l4 4v-6z"/><path d="M16 5h11M16 14h11M16 23h11" stroke="#ffd24a"/>', build: () => {
       const L = [-330, 0], out = [make('point', { x: L[0], y: L[1], power: 2, temp: 3800 }), make('lens', { x: -150, y: 0, h: 70, curv: 0.39, thick: 6, disp: 0.08 }), make('cmirror', { x: L[0] - 125, y: 0, h: 112, curv: 0.9 }),
         make('wall', { x: -150, y: -350, rot: 90 * D2, len: 140 }), make('wall', { x: -150, y: 350, rot: 90 * D2, len: 140 })];
       for (const [yy, apex] of [[112, 51], [178, 64], [250, 72]]) { const th = Math.atan2(yy, 180) / D2;   // each prism is cut for the angle it sees the lamp at
         out.push(make('prism', { x: -150, y: -yy, rot: -th / 2 * D2, r: 29, apex, disp: 0.08 }), make('prism', { x: -150, y: yy, rot: (180 + th / 2) * D2, r: 29, apex, disp: 0.08 })); }
       return out; } },
-    { name: 'Laser maze', group: 'Reflection', note: 'Every mirror turns a beam by twice its own tilt. Three colours, three routes.', exposure: 0, bounces: 12,
+    { name: '레이저 미로', group: '반사', note: '거울은 기울어진 각도의 두 배만큼 빔을 꺾습니다. 세 가지 색, 세 갈래 경로.', exposure: 0, bounces: 12,
       icon: '<path d="M2 6h12v9h10v9" stroke="#ff5a5a"/><path d="M2 22h8V11h16" stroke="#5fd08a"/><path d="M12 4l4 4M22 13l4 4M8 20l4 4M8 9l4 4"/>', build: () => [
       make('mono', { x: -620, y: -300, wave: 640, power: 1.2 }), make('mirror', { x: -200, y: -300, rot: 45 * D2, len: 110 }), make('mirror', { x: -200, y: 100, rot: 45 * D2, len: 110 }),
       make('mirror', { x: 300, y: 100, rot: -45 * D2, len: 110 }), make('mirror', { x: 300, y: -250, rot: -45 * D2, len: 110 }), make('sensor', { x: 640, y: -250, rot: 90 * D2, len: 90 }),
@@ -2328,11 +2331,11 @@ const Mode2D = (() => {
       make('mirror', { x: 500, y: -100, rot: 45 * D2, len: 110 }), make('sensor', { x: 500, y: 380, rot: 0, len: 90 }),
       make('mono', { x: 120, y: -400, rot: 90 * D2, wave: 465, power: 1.2 }), make('mirror', { x: 120, y: 220, rot: -45 * D2, len: 110 }), make('sensor', { x: -420, y: 220, rot: 90 * D2, len: 90 }),
       make('wall', { x: -420, y: -80, rot: 90 * D2, len: 300 }), make('wall', { x: 340, y: -340, len: 280 }), make('wall', { x: 650, y: 150, rot: 90 * D2, len: 260 })] },
-    { name: 'Kaleidoscope', group: 'Colour', note: 'Three mirrors facing each other repeat whatever is between them, over and over.', exposure: -0.6, bounces: 40,
+    { name: '만화경', group: '색', note: '서로 마주 보는 거울 세 개가 그 사이의 모습을 끝없이 반복합니다.', exposure: -0.6, bounces: 40,
       icon: '<path d="M14 3l11 19H3z"/><path d="M14 9l3 7h-6z" stroke="#ff5a5a"/><path d="M8 19l6-10 6 10" stroke="#5b8cff"/>', build: () => [
       make('mirror', { x: 0, y: 150, len: 620 }), make('mirror', { x: 155, y: -118.5, rot: 60 * D2, len: 620 }), make('mirror', { x: -155, y: -118.5, rot: -60 * D2, len: 620 }),
       make('mono', { x: -40, y: 40, rot: 17 * D2, wave: 640, width: 6 }), make('mono', { x: 30, y: 20, rot: 143 * D2, wave: 532, width: 6 }), make('mono', { x: 0, y: -50, rot: 268 * D2, wave: 465, width: 6 })] },
-    { name: 'Dispersion showdown', group: 'Colour', note: 'Same prism shape, same beam. Top: crown-like glass. Bottom: ten times the dispersion.', exposure: 0, bounces: 6,
+    { name: '분산 대결', group: '색', note: '프리즘 모양도 빔도 같습니다. 위: 크라운 유리와 비슷한 유리. 아래: 분산이 10배인 유리.', exposure: 0, bounces: 6,
       icon: '<path d="M8 3l5 8H3zM8 16l5 8H3z"/><path d="M12 8l14-1M12 8.6 26 9" stroke="#ffd24a"/><path d="M12 21l14-3" stroke="#ff5a5a"/><path d="M12 21.6 26 25" stroke="#5b8cff"/>', build: () => {
       const row = (y, disp) => [make('laser', { x: -477, y: y + 128, rot: -19.5 * D2, width: 6, power: 1.3, temp: 6200 }), make('prism', { x: -40, y, r: 95, disp }), make('diffuser', { x: 400, y: y + 150, rot: 90 * D2, len: 250, albedo: 0.5 })];
       return [...row(-250, 0.1), ...row(120, 1)]; } }
@@ -2359,11 +2362,11 @@ const Mode2D = (() => {
   }
 
   return {
-    id: '2d', title: 'Light table', S, C, init, resize, update, display, overlay, Pointer, applyPreset: i => { loadPreset(i); fitView(); },
+    id: '2d', title: '라이트 테이블', S, C, init, resize, update, display, overlay, Pointer, applyPreset: i => { loadPreset(i); fitView(); },
     presets: PRESETS, get preset() { return S.preset; }, dirty: () => { dirty = true; }, touch, fitView, undo, redo, make, select, setTool, stash, unstash, loadScene, objRect, toWorld, geom,
     find: tag => S.objs.find(o => o.tag === tag), read: o => (o && sensRead[o.id]) || [0, 0, 0, 0], rebuildSel: () => buildSel(),
-    stats: () => ({ v: raysTotal >= 1e9 ? (raysTotal / 1e9).toFixed(2) + ' B' : (raysTotal / 1e6).toFixed(1) + ' M', l: 'rays, ' + (raysRate >= 1e6 ? (raysRate / 1e6).toFixed(1) + ' M' : (raysRate / 1e3).toFixed(0) + ' k') + ' per second', scale }),
-    hint: 'Pick a tool on the left and click or drag on the table. Drag objects to move them, use the corner grips to resize and the round grip to turn.',
+    stats: () => ({ v: raysTotal >= 1e9 ? (raysTotal / 1e9).toFixed(2) + ' B' : (raysTotal / 1e6).toFixed(1) + ' M', l: '광선, ' + (raysRate >= 1e6 ? (raysRate / 1e6).toFixed(1) + ' M' : (raysRate / 1e3).toFixed(0) + ' k') + ' / 초', scale }),
+    hint: '왼쪽에서 도구를 고르고 테이블 위를 클릭하거나 끌어 보세요. 물체를 끌어 옮기고, 모서리 손잡이로 크기를, 둥근 손잡이로 회전을 조절합니다.',
     canUndo: true, shotOverlay: true, debug: () => ({ frames, raysTotal, primN, lightN, gov, scale, objs: S.objs, sel: S.sel, tool: S.tool, hist: [hIndex, history.length], sens: sensRead }), w2s
   };
 })();
@@ -2398,7 +2401,7 @@ const App = (() => {
     $('#dock').classList.toggle('off', cur.id !== '2d'); $('#hist').classList.toggle('off', !cur.canUndo);
     const hint = $('#hint'); hint.textContent = cur.hint; hint.style.left = cur.id === '2d' ? '70px' : '14px'; hint.style.opacity = 1; clearTimeout(hintT); hintT = setTimeout(() => { hint.style.opacity = 0; }, 12000);
     const pop = $('#presetPop'); pop.innerHTML = '';
-    for (const g of ['Refraction', 'Reflection', 'Colour', 'Optics', 'Showcase']) { // presets grouped by theme, each with its own glyph
+    for (const g of ['굴절', '반사', '색', '광학', '쇼케이스']) { // presets grouped by theme, each with its own glyph
       const items = cur.presets.map((p, i) => [p, i]).filter(([p]) => p.group === g); if (!items.length) continue;
       const box = el('div', 'mg'), grid = el('div', 'mgrid'); box.append(el('h4', '', g), grid); pop.append(box);
       for (const [p, i] of items) { const b = el('button', i === cur.preset ? 'on' : '', `<i><svg viewBox="0 0 28 28">${p.icon}</svg></i><b>${p.name}</b><span>${p.note}</span>`); b.onclick = () => { cur.applyPreset(i); $('#preset').classList.remove('open'); syncBar(); }; grid.append(b); }
@@ -2450,7 +2453,7 @@ const App = (() => {
     if (cur.shotOverlay) { x.setTransform(Shell.pr, 0, 0, Shell.pr, 0, 0); cur.overlay(x, { shot: true }); }
     const d = new Date(), p = n => String(n).padStart(2, '0'), stamp = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
     c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `spectra-${cur.id}-${stamp}.png`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, 'image/png');
-    const f = $('#flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); toast('Saved PNG');
+    const f = $('#flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); toast('PNG 저장됨');
   }
 
   /* ---- main loop ---- */
@@ -2483,8 +2486,8 @@ window.__spectra = { App, Mode3D, Mode2D, Shell };
 const Tour = (() => {
   const KEY = 'spectra.tour';
   const spot = el('div', 'tour-spot'), card = el('div', 'tour-card');
-  card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Guided tour');
-  card.innerHTML = '<i class="tour-arrow"></i><div class="tour-top"><span class="tour-n"></span><button class="tour-x" aria-label="Close the tour" title="Close (Esc)">×</button></div><h4></h4><p></p><div class="tour-nav"><button class="btn" data-a="back">Back</button><button class="btn go" data-a="next">Next</button></div>';
+  card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', '둘러보기');
+  card.innerHTML = '<i class="tour-arrow"></i><div class="tour-top"><span class="tour-n"></span><button class="tour-x" aria-label="둘러보기 닫기" title="닫기 (Esc)">×</button></div><h4></h4><p></p><div class="tour-nav"><button class="btn" data-a="back">이전</button><button class="btn go" data-a="next">다음</button></div>';
   document.body.append(spot, card);
   const C3 = Mode3D.C, C2 = Mode2D.C;
   let steps = [], i = 0, on = false, mode = null, dir = 1, shownFor = null, swapT = 0;
@@ -2498,32 +2501,32 @@ const Tour = (() => {
   const pick2 = () => { const S = Mode2D.S; let o = S.objs.find(o => o.id === S.sel) || S.objs.find(o => Mode2D.geom(o).closed) || S.objs[0]; if (o && S.sel !== o.id) Mode2D.select(o.id); return o; };
 
   const first = [
-    { t: 'Two ways to play with light', b: '3D is a path-traced studio with real glass and metal. 2D is a light table you build on from above. Each keeps its own state when you switch.', at: () => $('#mode') },
-    { t: 'Presets', b: 'Finished scenes, grouped by theme. Open the menu, pick one, then start changing it.', at: () => $('#preset .menu-btn') }];
+    { t: '빛을 가지고 노는 두 가지 방법', b: '3D는 실제 유리와 금속이 있는 패스 트레이싱 스튜디오이고, 2D는 위에서 내려다보며 꾸미는 라이트 테이블입니다. 전환해도 각자의 상태가 유지됩니다.', at: () => $('#mode') },
+    { t: '프리셋', b: '주제별로 묶인 완성된 장면들입니다. 메뉴를 열어 하나를 고른 뒤 마음껏 바꿔 보세요.', at: () => $('#preset .menu-btn') }];
   const last = [
-    { t: 'What the renderer is doing', b: 'How much light has been traced so far, the time per frame, and the internal resolution. Resolution drops while you move things and comes back when you stop.', at: () => $('.stats') },
-    { t: 'Save a picture', b: 'Saves the current render as a PNG, without the interface around it.', at: () => $('#shot') }];
+    { t: '렌더러가 하는 일', b: '지금까지 추적한 빛의 양, 프레임당 시간, 내부 해상도입니다. 물체를 움직이는 동안은 해상도가 낮아졌다가 멈추면 돌아옵니다.', at: () => $('.stats') },
+    { t: '그림 저장', b: '현재 렌더링을 인터페이스 없이 PNG로 저장합니다.', at: () => $('#shot') }];
   const body3 = [
-    { t: 'Look around', b: 'Drag empty space to orbit. Scroll or pinch to zoom, right-drag to pan. The picture is rough while you move and cleans up when you stop.', at: () => stage3(120, 95) },
-    { t: 'Move things and focus', b: 'Click an object to select it and drag it across the floor; hold Shift to turn it. Double-click anything to focus the camera there.', at: () => stage3(70, 60) },
-    { t: 'Where the light comes from', b: 'Angle swings the light around its target and Elevation raises it. Sweep Angle and watch the shadows and the spectrum turn.', at: () => union(C3.az, C3.el) },
-    { t: 'Beam width', b: 'A narrow beam gives a crisp spectrum. A wide one floods the scene and puts a caustic under every object.', at: () => C3.width },
-    { t: 'Aim', b: 'Which object the light points at. It keeps following that object when you move it.', at: () => C3.aim },
-    { t: 'Colour temperature', b: 'Candlelight at the left, cool daylight at the right. Switch Kind to Colour or Laser for a coloured light or a single wavelength.', at: () => shown(C3.temp) ? C3.temp : C3.kind },
-    { t: 'Haze', b: 'A little mist so beams show in the air. Turn it up to watch light travel through the glass.', at: () => C3.haze },
-    { t: 'Dispersion', b: 'How much more the glass bends blue than red. At zero there is no rainbow; the far end is well beyond real glass.', at: () => C3.disp },
-    { t: 'Refractive index', b: 'How strongly glass bends light: water is 1.33, window glass about 1.5. Raise it and the caustics tighten.', at: () => C3.ior },
-    { t: 'Tint', b: 'Colours the glass by absorbing part of the spectrum. Select one object first to tint only that one.', at: () => C3.tint },
-    { t: 'Aperture and focus', b: 'Open the aperture for a shallow depth of field, then choose the distance that stays sharp.', at: () => union(C3.aperture, C3.focus) },
-    { t: 'Exposure', b: 'Brightens or darkens the picture without changing the light. Faint effects such as rainbows often want a few stops more.', at: () => C3.exposure }];
+    { t: '둘러보기', b: '빈 곳을 끌어 회전하세요. 스크롤이나 핀치로 확대/축소, 오른쪽 버튼 드래그로 이동합니다. 움직이는 동안은 거칠게 보이다가 멈추면 선명해집니다.', at: () => stage3(120, 95) },
+    { t: '물체 이동과 초점', b: '물체를 클릭해 선택하고 바닥 위로 끌어 옮기세요. Shift를 누르면 회전합니다. 아무 곳이나 더블클릭하면 카메라 초점이 그곳에 맞춰집니다.', at: () => stage3(70, 60) },
+    { t: '빛이 오는 방향', b: '각도는 조명을 대상 주위로 돌리고, 고도는 조명을 높입니다. 각도를 돌리면 그림자와 스펙트럼이 함께 돕니다.', at: () => union(C3.az, C3.el) },
+    { t: '빔 너비', b: '좁은 빔은 또렷한 스펙트럼을 만들고, 넓은 빔은 장면 전체를 비추며 모든 물체 아래에 코스틱을 만듭니다.', at: () => C3.width },
+    { t: '조준', b: '조명이 가리키는 물체입니다. 그 물체를 옮겨도 계속 따라갑니다.', at: () => C3.aim },
+    { t: '색온도', b: '왼쪽은 촛불, 오른쪽은 차가운 낮빛입니다. 종류를 색 또는 레이저로 바꾸면 색 조명이나 단일 파장을 쓸 수 있습니다.', at: () => shown(C3.temp) ? C3.temp : C3.kind },
+    { t: '안개', b: '빔이 공기 중에 보이도록 옅은 안개를 둡니다. 높이면 유리 속을 지나는 빛도 볼 수 있습니다.', at: () => C3.haze },
+    { t: '분산', b: '유리가 파랑을 빨강보다 얼마나 더 꺾는지입니다. 0이면 무지개가 없고, 끝값은 실제 유리를 훨씬 넘어섭니다.', at: () => C3.disp },
+    { t: '굴절률', b: '유리가 빛을 얼마나 세게 꺾는지입니다. 물은 1.33, 창유리는 약 1.5입니다. 높이면 코스틱이 더 촘촘해집니다.', at: () => C3.ior },
+    { t: '색조', b: '스펙트럼의 일부를 흡수해 유리에 색을 입힙니다. 하나만 물들이려면 먼저 그 물체를 선택하세요.', at: () => C3.tint },
+    { t: '조리개와 초점', b: '조리개를 열어 피사계 심도를 얕게 만든 뒤, 선명하게 유지할 거리를 고르세요.', at: () => union(C3.aperture, C3.focus) },
+    { t: '노출', b: '조명을 바꾸지 않고 그림을 밝게 또는 어둡게 합니다. 무지개처럼 희미한 효과는 몇 스톱 더 올려야 잘 보입니다.', at: () => C3.exposure }];
   const body2 = [
-    { t: 'Tools', b: 'Lenses, prisms, mirrors, walls, a detector and four kinds of light. Hover over a tool to see its name.', at: () => $('#dock') },
-    { t: 'Place or draw', b: 'Pick a tool, then click the table to drop it, or drag to draw it out at the size and angle you want.', at: () => $('#dock button[data-t="lens"]') },
-    { t: 'Move, turn, resize', b: 'Click an object to select it. Drag it to move it, drag a corner to resize, drag the round grip to turn. Backspace deletes, Cmd+Z undoes.', at: () => { const o = pick2(); return o ? Mode2D.objRect(o) : null; } },
-    { t: 'Settings for this object', b: 'Each object has its own: refractive index, dispersion and tint for glass, colour and intensity for lights.', at: () => { pick2(); return $('#p2d .sec'); } },
-    { t: 'Rays per frame', b: 'More rays make each frame smoother but slower. The count backs off by itself if the frame rate drops.', at: () => C2.rays },
-    { t: 'Bounce limit', b: 'How many surfaces a ray may meet before it is dropped. Fibres and mirror mazes need more.', at: () => C2.bounces },
-    { t: 'Exposure', b: 'Brings up faint light such as secondary rainbows and stray reflections.', at: () => C2.exposure }];
+    { t: '도구', b: '렌즈, 프리즘, 거울, 벽, 검출기와 네 종류의 조명이 있습니다. 도구 위에 마우스를 올리면 이름이 보입니다.', at: () => $('#dock') },
+    { t: '놓거나 그리기', b: '도구를 고른 뒤 테이블을 클릭해 놓거나, 끌어서 원하는 크기와 각도로 그리세요.', at: () => $('#dock button[data-t="lens"]') },
+    { t: '이동, 회전, 크기 조절', b: '물체를 클릭해 선택하세요. 끌면 이동, 모서리를 끌면 크기 조절, 둥근 손잡이를 끌면 회전합니다. Backspace로 삭제, Cmd+Z로 실행 취소.', at: () => { const o = pick2(); return o ? Mode2D.objRect(o) : null; } },
+    { t: '이 물체의 설정', b: '물체마다 설정이 따로 있습니다. 유리는 굴절률, 분산, 색조, 조명은 색과 세기입니다.', at: () => { pick2(); return $('#p2d .sec'); } },
+    { t: '프레임당 광선 수', b: '광선이 많을수록 프레임이 매끄럽지만 느려집니다. 프레임 속도가 떨어지면 개수가 알아서 줄어듭니다.', at: () => C2.rays },
+    { t: '반사 한도', b: '광선이 버려지기 전에 만날 수 있는 표면의 수입니다. 광섬유나 거울 미로에는 더 큰 값이 필요합니다.', at: () => C2.bounces },
+    { t: '노출', b: '부무지개나 잔반사처럼 희미한 빛을 끌어올립니다.', at: () => C2.exposure }];
   const build = m => [...first, ...(m === '3d' ? body3 : body2), ...last];
 
   // the rectangle to point at for the current step, or null if that control is not on screen right now
@@ -2564,7 +2567,7 @@ const Tour = (() => {
   function fill() {
     const s = steps[i]; shownFor = s;
     $('.tour-n', card).textContent = (i + 1) + ' of ' + steps.length; $('h4', card).textContent = s.t; $('p', card).textContent = s.b;
-    $('[data-a="back"]', card).disabled = i === 0; $('[data-a="next"]', card).textContent = i === steps.length - 1 ? 'Done' : 'Next';
+    $('[data-a="back"]', card).disabled = i === 0; $('[data-a="next"]', card).textContent = i === steps.length - 1 ? '완료' : '다음';
   }
   function go(n) {
     if (n < 0) return; if (n >= steps.length) return end();
@@ -2637,72 +2640,72 @@ const Challenges = (() => {
 
   /* Each challenge: the scene, what stays unlocked, and a check that returns progress (1 or more means solved). */
   const LIST = [
-    { id: 'aim', mode: '2d', title: 'First light', goal: 'Turn the laser until its beam lands on the detector.', hint: 'Click the laser to select it, then drag the round grip that sits in front of it.',
+    { id: 'aim', mode: '2d', title: '첫 빛', goal: '빔이 검출기에 닿을 때까지 레이저를 돌리세요.', hint: '레이저를 클릭해 선택한 뒤, 앞쪽에 있는 둥근 손잡이를 끌어 돌리세요.',
       allow: ['2d.rotate:#L', 'sel.rot:#L'], scene: { exposure: 0, bounces: 4, objs: () => [M2.make('laser', { x: -420, y: 140, rot: 0, tag: 'L' }), M2.make('sensor', { x: 380, y: -170, rot: 90 * D, len: 110, tag: 'D' })] },
       check: () => det('D')[3] / 0.6, solve: () => { M2.find('L').rot = Math.atan2(-310, 800); } },
-    { id: 'mirror', mode: '2d', title: 'Around the corner', goal: 'A wall blocks the beam. Use the mirror to send it up to the detector.', hint: 'Drag the mirror into the beam before it reaches the wall, then turn it with the round grip until the reflection points up.',
+    { id: 'mirror', mode: '2d', title: '모퉁이 돌아가기', goal: '벽이 빔을 막고 있습니다. 거울로 빔을 위쪽 검출기로 보내세요.', hint: '빔이 벽에 닿기 전에 거울을 빔 속으로 끌어다 놓고, 반사된 빛이 위를 향할 때까지 둥근 손잡이로 돌리세요.',
       allow: ['2d.move:#M', '2d.rotate:#M', 'sel.rot:#M'], scene: { exposure: 0, bounces: 6, objs: () => [M2.make('laser', { x: -560, y: 200, rot: 0, tag: 'L' }), M2.make('wall', { x: -20, y: 200, rot: 90 * D, len: 300 }),
         M2.make('mirror', { x: 320, y: -120, rot: 0, len: 150, tag: 'M' }), M2.make('sensor', { x: -260, y: -300, rot: 0, len: 130, tag: 'D' })] },
       check: () => det('D')[3] / 0.6, solve: () => { Object.assign(M2.find('M'), { x: -260, y: 200, rot: -45 * D }); } },
-    { id: 'warm', mode: '2d', title: 'Candlelight', goal: 'Make this cold light warm: the detector should see far more red than blue.', hint: 'The lamp is selected. Drag Colour temperature in the panel to the left, towards 2,500 K.',
+    { id: 'warm', mode: '2d', title: '촛불', goal: '차가운 빛을 따뜻하게 바꾸세요. 검출기에 파랑보다 빨강이 훨씬 많이 보여야 합니다.', hint: '램프가 선택되어 있습니다. 왼쪽 패널에서 색온도를 2,500 K 쪽으로 끌어 보세요.',
       allow: ['2d.pick:#L', 'sel.temp:#L'], sel: 'L', scene: { exposure: 0, bounces: 3, objs: () => [M2.make('flash', { x: -420, y: 0, width: 46, spread: 0, temp: 8500, power: 1.4, tag: 'L' }), M2.make('sensor', { x: 320, y: 0, rot: 90 * D, len: 130, tag: 'D' })] },
       check: () => { const r = det('D'); return r[3] > 0.3 ? r[0] / Math.max(r[2], 1e-6) / 3 : 0; }, solve: () => { M2.find('L').temp = 2400; } },
-    { id: 'green', mode: '2d', title: 'One wavelength', goal: 'This laser emits a single wavelength. Tune it until the detector sees green.', hint: 'Drag the Wavelength slider to somewhere near 530 nm.',
+    { id: 'green', mode: '2d', title: '하나의 파장', goal: '이 레이저는 단일 파장을 냅니다. 검출기에 초록이 보일 때까지 맞추세요.', hint: '파장 슬라이더를 530 nm 근처로 끌어 보세요.',
       allow: ['2d.pick:#L', 'sel.wave:#L'], sel: 'L', scene: { exposure: 0, bounces: 3, objs: () => [M2.make('mono', { x: -420, y: 0, wave: 655, tag: 'L' }), M2.make('sensor', { x: 320, y: 0, rot: 90 * D, len: 110, tag: 'D' })] },
       check: () => { const r = det('D'); return r[3] > 0.3 && r[1] > 0 ? r[1] / (2.5 * Math.max(r[0], r[2], 1e-5)) : 0; }, solve: () => { M2.find('L').wave = 530; } },
-    { id: 'split', mode: '2d', title: 'Split the light', goal: 'Put the prism in the white beam so that coloured light, not white, reaches the small detector.', hint: 'Drag the prism so the beam enters its left face about half-way up. The spectrum fans out to the right; nudge or turn the prism until part of it crosses the detector.',
+    { id: 'split', mode: '2d', title: '빛 나누기', goal: '작은 검출기에 백색광이 아니라 색깔 있는 빛이 닿도록 백색 빔에 프리즘을 놓으세요.', hint: '빔이 프리즘 왼쪽 면의 중간쯤으로 들어오도록 프리즘을 끌어다 놓으세요. 스펙트럼이 오른쪽으로 퍼지니, 일부가 검출기를 지나도록 프리즘을 조금 움직이거나 돌리세요.',
       allow: ['2d.move:#P', '2d.rotate:#P', 'sel.rot:#P', 'exposure2'], scene: { exposure: 0, bounces: 6, objs: () => [M2.make('laser', { x: -546, y: 146, rot: -19.5 * D, width: 7, power: 1.6, tag: 'L' }),
         M2.make('prism', { x: -90, y: -270, r: 130, disp: 0.55, tag: 'P' }), M2.make('sensor', { x: 575, y: 215, rot: 90 * D, len: 46, tag: 'D' })] },
       check: () => { const r = det('D'); return Math.min(r[3] / 0.02, sat(r) / 0.45); }, solve: () => { Object.assign(M2.find('P'), { x: 0, y: 10, rot: 0 }); } },
-    { id: 'red', mode: '2d', title: 'Only red', goal: 'The prism has spread the beam into a spectrum. Move the detector so it catches red light and nothing else.', hint: 'Red is bent least, so it is the edge of the fan nearest the original beam direction: the upper edge here.',
+    { id: 'red', mode: '2d', title: '빨강만', goal: '프리즘이 빔을 스펙트럼으로 펼쳤습니다. 검출기가 빨간빛만 받도록 옮기세요.', hint: '빨강은 가장 적게 꺾이므로 원래 빔 방향에 가장 가까운 부채꼴의 가장자리, 여기서는 위쪽 가장자리입니다.',
       allow: ['2d.move:#D', '2d.rotate:#D', 'exposure2'], scene: { exposure: 0, bounces: 6, objs: () => [M2.make('laser', { x: -546, y: 146, rot: -19.5 * D, width: 7, power: 1.6, tag: 'L' }),
         M2.make('prism', { x: 0, y: 10, r: 130, disp: 0.55, tag: 'P' }), M2.make('sensor', { x: 560, y: 20, rot: 90 * D, len: 30, tag: 'D' })] },
       check: () => { const r = det('D'); return Math.min(r[3] / 0.012, r[0] / (3 * Math.max(r[1], r[2], 1e-5))); }, solve: () => { Object.assign(M2.find('D'), { x: 560, y: 128 }); } },
-    { id: 'fiber', mode: '2d', title: 'Trap the light', goal: 'Get the beam into the glass strip and out of the far end. Inside, it survives by total internal reflection.', hint: 'Line the laser up with the left end of the strip. Then raise Bounce limit: the light needs many reflections to get through.',
+    { id: 'fiber', mode: '2d', title: '빛 가두기', goal: '빔을 유리 띠 안으로 넣어 반대쪽 끝으로 내보내세요. 안에서는 전반사로 버팁니다.', hint: '레이저를 띠의 왼쪽 끝에 맞추세요. 그다음 반사 한도를 올리세요. 빛이 통과하려면 반사가 많이 필요합니다.',
       allow: ['2d.move:#L', '2d.rotate:#L', 'sel.rot:#L', 'bounces2', 'exposure2'], scene: { exposure: 0.3, bounces: 5, objs: fiberScene },
       check: () => det('D')[3] / 0.4, solve: () => { const L = M2.find('L'); L.x += 60; L.y += 75; M2.S.bounces = 40; M2.C.bounces.set(40); M2.dirty(); } },
-    { id: 'focus', mode: '2d', title: 'Find the focus', goal: 'Slide the lens until it focuses the whole beam onto the small detector.', hint: 'A lens brings parallel rays together one focal length behind it. Drag the lens towards the detector until the cone’s tip sits on it, or change its Curvature.',
+    { id: 'focus', mode: '2d', title: '초점 찾기', goal: '빔 전체가 작은 검출기에 모이도록 렌즈를 밀어 옮기세요.', hint: '렌즈는 평행 광선을 뒤쪽 초점 거리에서 한 점으로 모읍니다. 원뿔의 끝이 검출기에 닿도록 렌즈를 검출기 쪽으로 끌거나 곡률을 바꿔 보세요.',
       allow: ['2d.move:#N', 'sel.curv:#N', 'exposure2', 'rays'], scene: { exposure: 0.3, bounces: 5, objs: () => [M2.make('flash', { x: -640, y: 0, width: 200, spread: 0, power: 2.2, temp: 6000 }),
         M2.make('lens', { x: -330, y: 0, h: 125, curv: 0.4, thick: 8, disp: 0.04, tag: 'N' }), M2.make('sensor', { x: 360, y: 0, rot: 90 * D, len: 30, tag: 'D' })] },
       check: () => det('D')[3] / 0.62, solve: () => { M2.find('N').x = 82; } },
-    { id: 'achromat', mode: '2d', title: 'Fix the colours', goal: 'The first lens focuses blue closer than red, so the focus has coloured fringes. Tune the second lens until the colours meet at one point.', hint: 'The concave lens is selected. Raise its Dispersion to about 0.9: a weak lens with strong dispersion cancels the colour error of a strong lens with weak dispersion.',
+    { id: 'achromat', mode: '2d', title: '색 바로잡기', goal: '첫 번째 렌즈는 파랑을 빨강보다 가깝게 모아서 초점에 색 번짐이 생깁니다. 색이 한 점에서 만나도록 두 번째 렌즈를 맞추세요.', hint: '오목 렌즈가 선택되어 있습니다. 분산을 0.9 정도로 올리세요. 분산이 큰 약한 렌즈가 분산이 작은 강한 렌즈의 색 오차를 상쇄합니다.',
       allow: ['2d.pick:#F', 'sel.disp:#F', 'exposure2', 'rays'], sel: 'F', scene: { exposure: 0.4, bounces: 8, objs: () => [M2.make('flash', { x: -640, y: 0, width: 150, spread: 0, power: 2, temp: 6000 }),
         M2.make('lens', { x: -230, y: 0, h: 92, curv: 0.62, thick: 6, ior: 1.52, disp: 0.35, tag: 'C' }), M2.make('clens', { x: -176, y: 0, h: 92, curv: 0.24, thick: 10, ior: 1.62, disp: 0.05, tag: 'F' }),
         M2.make('diffuser', { x: 330, y: 0, rot: 90 * D, len: 260, albedo: 0.4 })] },
       // solved when the two lenses' colour errors cancel: dispersion times bending power must match
       check: () => { const c = M2.find('C'), f = M2.find('F'), want = c.disp * (c.curv / c.h) / (f.curv / f.h); return 0.07 / Math.max(Math.abs(f.disp - want), 0.035); }, solve: () => { M2.find('F').disp = 0.9; } },
 
-    { id: 'pencil', mode: '3d', title: 'A pencil of light', goal: 'Narrow the beam to under 0.8° and add enough haze to see it in the air.', hint: 'Drag Beam width to the left, then raise Haze past 0.4.',
+    { id: 'pencil', mode: '3d', title: '가느다란 빛줄기', goal: '빔 너비를 0.8° 미만으로 좁히고, 공기 중에서 보일 만큼 안개를 더하세요.', hint: '빔 너비를 왼쪽으로 끌고, 안개를 0.4 넘게 올리세요.',
       allow: ['l.width', 'haze', 'exposure'], scene: Object.assign({}, base3, { exposure: 1.5, lights: [{ az: 180, el: 9, width: 7, aim: 'prism', temp: 6200 }], objs: { prism: { x: 0, z: 0, rot: -40 }, sphere: { x: 1.5, z: -2.3 } } }),
       check: () => Math.min(0.8 / M3.S.lights[0].width, M3.S.haze / 0.4), solve: () => { M3.S.lights[0].width = 0.5; M3.S.haze = 0.6; } },
-    { id: 'bounce', mode: '3d', title: 'Bounce it', goal: 'Swing the light around the mirror until the reflected patch lands on the floor target.', hint: 'Light leaves a mirror at the angle it arrived. Move Angle towards 135°.',
+    { id: 'bounce', mode: '3d', title: '튕겨 보내기', goal: '반사된 빛 무늬가 바닥 표적에 닿을 때까지 조명을 거울 주위로 돌리세요.', hint: '빛은 거울에 들어온 각도 그대로 반사됩니다. 각도를 135° 쪽으로 옮기세요.',
       allow: ['l.az', 'l.el', 'exposure', 'haze'], scene: Object.assign({}, base3, { cam: { yaw: 0.55, pitch: 0.85, dist: 7.5, tx: 0.3, ty: 0.2, tz: 0.6 }, haze: 0.5, fill: 0.6, lights: [{ az: 55, el: 25, width: 3, aim: 'mirror', temp: 6000 }],
         objs: { mirror: { x: 0, z: 0, rot: 0 } }, target: { x: 1.064, z: 1.064, r: 0.45 } }),
       check: () => lum(M3.targetRead()) / 2.6, solve: () => { M3.S.lights[0].az = 135; } },
-    { id: 'spectrum', mode: '3d', title: 'Spectrum on target', goal: 'Aim the light through the prism so the spectrum falls on the floor target.', hint: 'Angle swings the spectrum around the prism like a clock hand. Bring it back towards 180°.',
+    { id: 'spectrum', mode: '3d', title: '표적 위의 스펙트럼', goal: '스펙트럼이 바닥 표적에 떨어지도록 프리즘을 통해 빛을 조준하세요.', hint: '각도를 바꾸면 스펙트럼이 프리즘 주위를 시곗바늘처럼 돕니다. 180° 쪽으로 되돌려 보세요.',
       allow: ['l.az', 'l.el', 'exposure', 'haze'], scene: () => { const t = prismBeam(180, 9, 1.5, 0.75, -40) || [2.7, 2.3]; return Object.assign({}, base3, { exposure: 3.2, fill: 0.15, haze: 0.6, disp: 0.75, lights: [{ az: 212, el: 9, width: 0.55, aim: 'prism', temp: 6200 }], objs: { prism: { x: 0, z: 0, rot: -40 } }, target: { x: t[0], z: t[1], r: 0.6 } }); },
       check: () => lum(M3.targetRead()) / 0.08, solve: () => { M3.S.lights[0].az = 180; } },
-    { id: 'bend', mode: '3d', title: 'Bend it further', goal: 'The beam leaves the prism but falls short of the target. Change the glass until it gets there.', hint: 'Denser glass bends light more. Raise Refractive index to about 1.6.',
+    { id: 'bend', mode: '3d', title: '더 꺾기', goal: '빔이 프리즘을 빠져나오지만 표적에 못 미칩니다. 닿을 때까지 유리를 바꿔 보세요.', hint: '밀도가 높은 유리일수록 빛을 더 꺾습니다. 굴절률을 1.6 정도로 올리세요.',
       allow: ['ior', 'disp', 'exposure', 'haze'], scene: () => { const t = prismBeam(180, 9, 1.6, 0.4, -40) || [1.9, 3.1]; return Object.assign({}, base3, { exposure: 3.2, fill: 0.15, haze: 0.6, ior: 1.42, disp: 0.4, lights: [{ az: 180, el: 9, width: 0.55, aim: 'prism', temp: 6200 }], objs: { prism: { x: 0, z: 0, rot: -40 } }, target: { x: t[0], z: t[1], r: 0.42 } }); },
       check: () => lum(M3.targetRead()) / 0.1, solve: () => { M3.S.ior = 1.6; } },
-    { id: 'caustic', mode: '3d', title: 'Burning point', goal: 'A glass ball focuses light like a lens. Drag the sphere so its bright focus lands on the target.', hint: 'The focus falls on the floor just behind the sphere, on the side away from the light. Put the sphere between the light and the target.',
+    { id: 'caustic', mode: '3d', title: '불붙는 점', goal: '유리 공은 렌즈처럼 빛을 모읍니다. 밝은 초점이 표적에 닿도록 구를 끌어 옮기세요.', hint: '초점은 구 바로 뒤, 조명 반대편 바닥에 맺힙니다. 구를 조명과 표적 사이에 두세요.',
       allow: ['3d.select', '3d.drag:sphere', 'exposure'], scene: () => { const t = sphereFocus([-2.2, -1.6], 200, 50, [-1, -0.4]); return Object.assign({}, base3, { cam: { yaw: 0.2, pitch: 0.9, dist: 8, tx: -0.4, ty: 0, tz: -0.2 }, exposure: -1.8, fill: 0.8,
         lights: [{ az: 200, el: 50, width: 17, aim: 'crystal', temp: 5800 }], objs: { crystal: { x: -2.2, z: -1.6, rot: 20, tint: 0, dens: 0 }, sphere: { x: 1.3, z: 1.1 } }, target: { x: t[0], z: t[1], r: 0.2 } }); },
       check: () => lum(M3.targetRead()) / 34, solve: () => { Object.assign(M3.S.objs.sphere, { x: -1, z: -0.4 }); } },
-    { id: 'tint', mode: '3d', title: 'Stained light', goal: 'Colour the glass so the light it focuses on the target turns green.', hint: 'Pick the Emerald swatch under Tint. Raise Tint density if the colour is too faint.',
+    { id: 'tint', mode: '3d', title: '물든 빛', goal: '표적에 모이는 빛이 초록이 되도록 유리에 색을 입히세요.', hint: '색조 아래에서 에메랄드 색을 고르세요. 색이 너무 옅으면 색조 농도를 올리세요.',
       allow: ['3d.select', 'tint', 'dens', 'exposure'], scene: Object.assign({}, base3, { cam: { yaw: 0.3, pitch: 0.8, dist: 6, tx: 0.2, ty: 0.2, tz: 0 }, exposure: -1.2, fill: 0.7, lights: [{ az: 200, el: 50, width: 5, aim: 'sphere', temp: 5800 }],
         objs: { sphere: { x: 0, z: 0 } }, target: { x: 0.44, z: 0.16, r: 0.24 } }),
       check: () => { const r = M3.targetRead(); return lum(r) > 4 ? r[1] / (1.5 * Math.max(r[0], r[2], 1e-4)) : 0; }, solve: () => { M3.S.objs.sphere.tint = 2; M3.S.objs.sphere.dens = 1.2; } },
-    { id: 'dof', mode: '3d', title: 'Shallow focus', goal: 'Open the aperture to at least f/9, then put the focus on the crystal so the background blurs.', hint: 'Raise Aperture past 0.10, then double-click the crystal: that sets Focus distance to it.',
+    { id: 'dof', mode: '3d', title: '얕은 초점', goal: '조리개를 f/9 이상으로 열고 크리스털에 초점을 맞춰 배경을 흐리게 하세요.', hint: '조리개를 0.10 넘게 올린 뒤 크리스털을 더블클릭하세요. 초점 거리가 그곳에 맞춰집니다.',
       allow: ['aperture', 'focus', '3d.select', 'exposure'], scene: Object.assign({}, base3, { cam: { yaw: 0.25, pitch: 0.2, dist: 3.6, tx: 0, ty: 0.5, tz: 0 }, exposure: 0, fill: 0.5, focus: 9, lights: [{ az: 140, el: 28, width: 12, aim: 'crystal', temp: 5000 }],
         objs: { crystal: { x: 0, z: 0, rot: 15, tint: 5, dens: 0.7 }, sphere: { x: 1.6, z: -1.8 }, ring: { x: -1.4, z: -2.6 } } }),
       check: () => { const dz = Math.abs(M3.S.focus - M3.depthOf('crystal')); return Math.min(M3.S.aperture / 0.1, dz <= 0.4 ? 1 : 0.4 / dz); }, solve: () => { M3.S.aperture = 0.14; M3.S.focus = M3.depthOf('crystal'); } },
-    { id: 'yellow', mode: '3d', title: 'Yellow shadow', goal: 'Red, green and blue lights add up to white. Move the blue light so the ring’s shadow removes blue from the target, leaving yellow.', hint: 'Choose Light 3 (the blue one) under Editing, then move its Angle to about 180° so the ring stands between it and the target.',
+    { id: 'yellow', mode: '3d', title: '노란 그림자', goal: '빨강, 초록, 파랑 조명이 합쳐지면 흰색이 됩니다. 링의 그림자가 표적에서 파랑을 없애 노랑이 남도록 파란 조명을 옮기세요.', hint: '편집 대상에서 조명 3(파란색)을 고른 뒤, 각도를 180° 정도로 옮겨 링이 조명과 표적 사이에 오게 하세요.',
       allow: ['l.sel', 'l.az', 'l.el', 'exposure'], scene: Object.assign({}, base3, { cam: { yaw: 0.1, pitch: 0.95, dist: 5.4, tx: 0.4, ty: 0, tz: 0 }, exposure: -0.6, fill: 0.2,
         lights: [{ kind: 1, hue: 0, az: 120, el: 25, width: 12, aim: 'ring' }, { kind: 1, hue: 120, az: 240, el: 25, width: 12, aim: 'ring' }, { kind: 1, hue: 240, az: 60, el: 25, width: 12, aim: 'ring' }],
         objs: { ring: { x: 0, z: 0, metal: 2 } }, target: { x: 0.95, z: 0, r: 0.17 } }),
       check: () => { const r = M3.targetRead(), y = Math.min(r[0], r[1]); return Math.min(y / 1.2, y / (5 * Math.max(r[2], 1e-3))); }, solve: () => { M3.S.lights[2].az = 180; } },
-    { id: 'sandbox', mode: '2d', title: 'Build anything', goal: 'Everything is unlocked. Build a setup with at least one light and three other pieces, and get some light onto a detector.', hint: 'Start with a laser and a detector, then put a lens, prism or mirror between them. The detector is the gauge icon in the tool dock.',
+    { id: 'sandbox', mode: '2d', title: '자유롭게 만들기', goal: '모든 기능이 열렸습니다. 조명 하나와 다른 부품 세 개 이상으로 구성을 만들어 검출기에 빛이 닿게 하세요.', hint: '레이저와 검출기로 시작해서 그 사이에 렌즈, 프리즘, 거울을 놓아 보세요. 검출기는 도구 모음의 계기판 아이콘입니다.',
       allow: ['*'], scene: { exposure: 0, bounces: 12, objs: () => [] },
       check: () => { const o = M2.S.objs, nl = o.filter(x => ['laser', 'flash', 'point', 'mono'].includes(x.type)).length, best = Math.max(0, ...o.filter(x => x.type === 'sensor').map(x => M2.read(x)[3])); return Math.min(nl, (o.length - nl) / 3, best / 0.05); },
       solve: () => { M2.S.objs.push(M2.make('laser', { x: -400, y: 0 }), M2.make('lens', { x: -100, y: 0 }), M2.make('block', { x: 120, y: 0 }), M2.make('sensor', { x: 420, y: 0, rot: 90 * D, len: 200 })); } }
@@ -2710,7 +2713,7 @@ const Challenges = (() => {
 
   /* ---- level select and objective card ---- */
   const sheet = el('div', 'chal'), goal = el('div', 'goal');
-  sheet.innerHTML = '<div class="chal-box"><div class="chal-head"><div><h2>Challenges</h2><p>Eighteen short tasks. Each one unlocks only the controls it teaches.</p></div><button class="ib chal-x" aria-label="Close">×</button></div><div class="chal-grid"></div></div>';
+  sheet.innerHTML = '<div class="chal-box"><div class="chal-head"><div><h2>도전 과제</h2><p>짧은 과제 18개. 각 과제는 그 과제에서 배우는 조작만 열어 줍니다.</p></div><button class="ib chal-x" aria-label="닫기">×</button></div><div class="chal-grid"></div></div>';
   document.body.append(sheet, goal);
   const STAR = '<svg viewBox="0 0 12 12"><path d="M6 .9l1.6 3.3 3.6.5-2.6 2.5.6 3.6L6 9.1 2.8 10.8l.6-3.6L.8 4.7l3.6-.5z"/></svg>';
   const stars = n => '<span class="stars">' + [1, 2, 3].map(i => '<i class="' + (i <= n ? 'on' : '') + '">' + STAR + '</i>').join('') + '</span>';
@@ -2722,7 +2725,7 @@ const Challenges = (() => {
       const b = el('button', 'chal-card' + (prog[c.id] ? ' won' : '') + (i === idx ? ' now' : ''), `<span class="chal-no">${i + 1}</span><span class="chal-mode">${c.mode.toUpperCase()}</span><b>${c.title}</b><span class="chal-goal">${c.goal}</span>${stars(prog[c.id] || 0)}`);
       b.onclick = () => { closeSheet(); start(i); }; g.append(b);
     });
-    $('.chal-head p', sheet).textContent = Object.keys(prog).length + ' of ' + LIST.length + ' solved. Each task unlocks only the controls it teaches.';
+    $('.chal-head p', sheet).textContent = Object.keys(prog).length + ' / ' + LIST.length + '개 해결. 각 과제는 그 과제에서 배우는 조작만 열어 줍니다.';
     sheet.classList.add('on');
   }
   const closeSheet = () => sheet.classList.remove('on');
@@ -2748,12 +2751,12 @@ const Challenges = (() => {
   function paint() {
     const c = cur, last = idx === LIST.length - 1;
     goal.dataset.mode = c.mode; goal.classList.toggle('won', done);
-    goal.innerHTML = `<div class="goal-top"><span>Challenge ${idx + 1} of ${LIST.length}</span><button class="goal-x" data-a="exit" aria-label="Exit challenge" title="Exit and return to free play">×</button></div>
+    goal.innerHTML = `<div class="goal-top"><span>도전 과제 ${idx + 1} / ${LIST.length}</span><button class="goal-x" data-a="exit" aria-label="도전 과제 나가기" title="나가서 자유 모드로 돌아가기">×</button></div>
       <h4>${c.title}</h4><p>${c.goal}</p>
       <div class="meter"><i></i></div>
       <div class="goal-hint${hinted ? ' on' : ''}">${c.hint}</div>
-      <div class="goal-win"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><path d="M11 18.5l5 5 9.5-10.5"/></svg><div><b>Solved</b>${stars(prog[c.id] || 0)}</div></div>
-      <div class="row goal-btns">${done ? `<button class="btn go" data-a="next">${last ? 'Finish' : 'Next challenge'}</button><button class="btn" data-a="list">All challenges</button>` : `<button class="btn" data-a="hint">Hint</button><button class="btn" data-a="reset">Reset</button><button class="btn" data-a="exit">Exit</button>`}</div>`;
+      <div class="goal-win"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><path d="M11 18.5l5 5 9.5-10.5"/></svg><div><b>해결!</b>${stars(prog[c.id] || 0)}</div></div>
+      <div class="row goal-btns">${done ? `<button class="btn go" data-a="next">${last ? '마치기' : '다음 과제'}</button><button class="btn" data-a="list">전체 과제</button>` : `<button class="btn" data-a="hint">힌트</button><button class="btn" data-a="reset">초기화</button><button class="btn" data-a="exit">나가기</button>`}</div>`;
   }
   goal.addEventListener('click', e => {
     const a = e.target.closest('[data-a]'); if (!a) return; const k = a.dataset.a;

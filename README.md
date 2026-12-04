@@ -1,76 +1,87 @@
-# Spectra
+# Spectra 한글판 🌈
 
-**A real-time light-physics playground that runs in the browser.** Spectra has two modes: a 3D spectral path tracer and a 2D optics "light table". It's a single HTML file with no libraries, no build step and no installs.
+> 브라우저에서 바로 돌아가는 **빛 물리 놀이터**. 3D 스펙트럴 패스 트레이서와 2D 광학 라이트 테이블이 HTML 파일 하나에 들어 있습니다. 라이브러리도, 빌드도, 설치도 필요 없습니다.
 
-![3D mode: Crystal cathedral preset, with tinted glass casting colored light across the floor](docs/3d.jpg)
+**▶ 바로 해 보기: https://sigco3111.github.io/spectra-ko/**
 
-![2D mode: Rainbow in a raindrop preset, with light bending through a water drop into rainbow bows](docs/2d.jpg)
+![3D 모드 (원작 자료): 크리스털 대성당 프리셋, 색유리가 바닥에 색 빛을 드리웁니다](docs/3d.jpg)
 
-Spectra started as an experiment in what a frontier AI model can build from a detailed prompt. **Claude Fable 5.2** (Anthropic) generated most of the code from prompts I designed and refined. I tested each version, dug into the code to track down bugs, fixed some of them by hand, and directed every change.
+![2D 모드 (원작 자료): 빗방울 속 무지개 프리셋, 물방울을 지나며 꺾인 빛이 무지개를 그립니다](docs/2d.jpg)
 
----
+*위 이미지는 원작 저장소의 자료입니다.*
 
-## Try it
+## 이 저장소는
 
-- **Online:** [seawolf0.github.io/Spectra](https://seawolf0.github.io/Spectra/)
-- **Locally:** download `index.html` and open it in Safari or Chrome.
+[Seawolf0/Spectra](https://github.com/Seawolf0/Spectra)의 **한국어 번역 포크**입니다. 화면의 모든 문구(메뉴, 슬라이더, 프리셋 27개, 둘러보기, 도전 과제 18개)를 한국어로 옮겼고, 한글이 깨지지 않도록 Noto Sans KR 글꼴을 추가했습니다. 코드와 물리 계산은 원작 그대로입니다.
 
-It requires a desktop browser with **WebGL2** and floating-point render targets. A recent Safari or Chrome on a Mac works well, and it was developed on an Apple Silicon MacBook Pro.
+- 원작자: [Seawolf0](https://github.com/Seawolf0)
+- 원작 제작 방식: 원작자가 프롬프트를 설계하고, Claude Fable 5.2가 코드를 생성했습니다. 테스트와 디버깅은 원작자가 했습니다.
+- 원본 README는 [README.en.md](README.en.md)에 그대로 보관했습니다.
 
-## Modes
+## 실행 방법
 
-### 3D: progressive spectral path tracer
-A studio scene with a curved backdrop, filled with glass and metal objects and lit by up to three lights. All rendering happens in a fragment shader.
+- **온라인:** https://sigco3111.github.io/spectra-ko/
+- **로컬:** `index.html`을 내려받아 Safari나 Chrome에서 열면 됩니다.
 
-- **Spectral rendering:** paths carry real wavelengths (about 380 to 700 nm), and wavelength-dependent refraction splits white light into a rainbow (dispersion).
-- **Glass and metal:** Fresnel reflection and refraction, total internal reflection, Beer–Lambert absorption for tinted glass, and spectral metal reflectance.
-- **Caustics:** a GPU photon map projects focused light from the glass onto the floor.
-- **Visible beams:** photon paths are drawn through a haze layer, so you can see the beam in the air.
-- **Fast convergence:** next-event estimation with multiple importance sampling for the studio lights.
-- **Camera:** thin-lens depth of field, with double-click to focus.
-- **Color pipeline:** CIE color matching to sRGB, ACES tone mapping and bloom.
-- **Denoiser:** an edge-aware à-trous filter, guided by depth, normals and surface color, cleans up the image at low sample counts and fades out as the render converges. Low-discrepancy sampling and an adaptive firefly clamp help it converge faster.
-- **Progressive refinement:** the image refines toward a clean, unbiased result when still. A "Show raw samples" toggle turns the denoiser off. The resolution adapts to keep interaction smooth.
-- **Objects:** a glass prism, sphere, faceted crystal, cube, biconvex lens and brilliant-cut diamond, plus a polished metal ring, a flat mirror and a back wall that catches spectra.
-- **Lights:** up to three, each a white spot (with color temperature), a colored light or a monochromatic laser.
+WebGL2와 부동소수점 렌더 타깃을 지원하는 데스크톱 브라우저가 필요합니다. 최신 Mac의 Safari 또는 Chrome에서 잘 동작합니다.
 
-**Controls:** light angle, elevation, beam width and aim; color temperature, studio fill and haze; dispersion, refractive index, tint and tint density; aperture and focus distance; bounces, exposure and resolution. Click an object to select it and drag it across the floor.
+## 두 가지 모드
 
-**Presets (14):** *Pink Floyd prism*, *Caustic pool*, *Crystal cathedral*, *Cardioid*, *Diamond fire*, *Burning glass*, *Rainbow sphere*, *RGB shadows*, *Laser show*, *Trapped light*, *Spectrum on the wall*, *Stained glass*, *Macro*, *Moonlight*.
+### 3D: 점진적 스펙트럴 패스 트레이서
 
-### 2D: spectral light table
-A top-down optics bench. You build setups and watch tens of thousands of spectral rays per frame flow through them.
+곡면 배경이 있는 스튜디오에 유리와 금속 물체를 놓고, 최대 세 개의 조명으로 비춥니다. 렌더링은 전부 프래그먼트 셰이더에서 일어납니다.
 
-- **Optics:** convex and concave lenses, prisms, glass blocks, glass balls, curved glass strips, flat and curved mirrors, absorbing walls and diffuse surfaces.
-- **Light sources:** white laser, flashlight, point light and a monochromatic laser with a wavelength control.
-- **Light detector:** measures how much light, and what color, reaches it.
-- **Editing:** move, rotate and scale with handles, plus undo/redo, duplicate, delete and arrow-key nudging.
-- **Per-object glass settings:** refractive index and dispersion.
+- **스펙트럴 렌더링:** 광선이 실제 파장(약 380~700 nm)을 가지고, 파장마다 굴절률이 달라 백색광이 무지개로 갈라집니다(분산).
+- **유리와 금속:** 프레넬 반사와 굴절, 전반사, 색유리의 빛 흡수, 금속의 분광 반사율.
+- **코스틱:** GPU 포톤 맵이 유리에서 모인 빛을 바닥에 투영합니다.
+- **보이는 빔:** 안개 층에 광선 경로를 그려 공기 중의 빛줄기를 볼 수 있습니다.
+- **빠른 수렴:** 스튜디오 조명에 다중 중요도 샘플링과 다음 이벤트 추정을 씁니다.
+- **카메라:** 얇은 렌즈 모델의 피사계 심도. 더블클릭하면 그 지점에 초점이 맞습니다.
+- **색 처리:** CIE 색 일치 함수에서 sRGB로, ACES 톤 매핑과 블룸.
+- **노이즈 제거:** 깊이, 법선, 표면 색으로 안내하는 가장자리 보존 à-trous 필터. 샘플이 쌓이면 서서히 꺼집니다.
+- **물체:** 유리 프리즘, 구, 면이 있는 크리스털, 정육면체, 볼록 렌즈, 브릴리언트 컷 다이아몬드, 광택 금속 링, 평면 거울, 스펙트럼이 맺히는 뒷벽.
+- **조명:** 최대 세 개. 백색 스포트(색온도 조절), 색 조명, 단색 레이저 중에서 고릅니다.
 
-**Presets (13):** *Newton's prism*, *Rainbow in a raindrop* (primary and secondary bows), *Fiber optic* (total internal reflection), *Telescope* (a Keplerian refractor), *Concave mirror focus*, *Periscope*, *Chromatic aberration*, *Achromatic doublet*, *Microscope*, *Lighthouse lens*, *Laser maze*, *Kaleidoscope*, *Dispersion showdown*.
+**조작:** 조명 각도, 고도, 빔 너비, 조준 대상, 색온도, 스튜디오 보조광, 안개, 분산, 굴절률, 색조와 농도, 조리개, 초점 거리, 반사 횟수, 노출, 해상도. 물체를 클릭해 선택하고 바닥 위로 끌어 옮길 수 있습니다.
 
-Both modes share the spectral color pipeline and the PNG screenshot button. Presets are grouped by theme (Refraction, Reflection, Colour, Optics and Showcase), each with a one-line note on the physics.
+**프리셋 (14):** 핑크 플로이드 프리즘, 코스틱 웅덩이, 크리스털 대성당, 카디오이드, 다이아몬드의 불꽃, 볼록렌즈 불붙이기, 무지개 구슬, RGB 그림자, 레이저 쇼, 갇힌 빛, 벽 위의 스펙트럼, 스테인드글라스, 접사, 달빛.
 
-## Learning tools
+### 2D: 스펙트럴 라이트 테이블
 
-- **Guided tour:** opens on your first visit and walks through the main controls, with each card placed next to the control it explains. The Tutorial button in the top bar restarts it.
-- **Challenges:** 18 short tasks across both modes, from aiming a single laser to building anything you like. Each one unlocks only the controls it needs, checks your progress live with light detectors, and saves your progress in the browser.
+위에서 내려다보는 광학 실험대입니다. 구성을 만들면 프레임마다 수만 개의 스펙트럴 광선이 흘러가는 모습을 볼 수 있습니다.
 
-## Version history
+- **광학 소자:** 볼록·오목 렌즈, 프리즘, 유리 블록, 유리 공, 휘어진 유리 띠, 평면·곡면 거울, 흡수 벽, 확산면.
+- **광원:** 백색 레이저, 손전등, 점광원, 파장을 고르는 단색 레이저.
+- **광 검출기:** 도달한 빛의 양과 색을 측정합니다.
+- **편집:** 이동, 회전, 크기 조절 손잡이, 실행 취소/다시 실행, 복제, 삭제, 방향키 미세 이동.
+- **물체별 유리 설정:** 굴절률과 분산.
 
-| Version | What changed |
+**프리셋 (13):** 뉴턴의 프리즘, 빗방울 속 무지개, 광섬유, 망원경, 오목 거울의 초점, 잠망경, 색수차, 색지움 이중 렌즈, 현미경, 등대 렌즈, 레이저 미로, 만화경, 분산 대결.
+
+두 모드는 같은 스펙트럴 색 처리와 PNG 저장 버튼을 씁니다. 프리셋은 굴절, 반사, 색, 광학, 쇼케이스 주제로 묶여 있고, 각각 물리 원리를 한 줄로 설명합니다.
+
+## 배우기
+
+- **둘러보기:** 처음 방문하면 열리며, 주요 조작을 하나씩 짚어 줍니다. 상단의 "둘러보기" 버튼으로 다시 볼 수 있습니다.
+- **도전 과제:** 두 모드에 걸친 18개의 짧은 과제. 각 과제는 그 과제에서 배우는 조작만 열어 주고, 광 검출기로 진행도를 바로 확인하며, 진행 상황은 브라우저에 저장됩니다.
+
+## 기술 정보
+
+| 항목 | 내용 |
 |---|---|
-| **1.0** | First build: 3D path tracer and 2D light table, with three and four presets |
-| **2.0** | Denoiser and faster sampling, a curved studio backdrop, five new 3D objects, up to three lights, 20 new presets, a guided tour and 18 challenges |
+| 구성 | 단일 `index.html` (HTML + CSS + JavaScript + GLSL) |
+| 렌더링 | WebGL2, 부동소수점 렌더 타깃 (`EXT_color_buffer_float`) |
+| 의존성 | 없음 (한글판은 Noto Sans KR 웹폰트만 추가로 불러옵니다) |
+| 빌드 | 필요 없음 |
+| 배포 | GitHub Pages (정적 파일) |
 
-More versions are coming, starting with sound and a cinematic intro.
+## 한글화 내용
 
-## How it was made
+- UI 문구, 툴팁, 오류 메시지, 프리셋 이름과 설명, 둘러보기, 도전 과제를 한국어로 번역
+- Noto Sans KR 글꼴 추가 (Apple SD Gothic Neo, 맑은 고딕으로 대체)
+- 문서 언어를 `ko`로 변경
+- 내부 ID, 키, 셰이더 코드는 원작 그대로 유지
 
-1. I wrote prompts describing the goal, the physics, the interaction and the quality bar.
-2. Claude Fable 5.2 (high thinking) produced the full program from each prompt.
-3. I tested every version in the browser and went into the code when something broke. Some issues, like the 3D noise, went back to Fable as follow-up prompts. Others I fixed by hand.
+## 원작 및 라이선스
 
-## License
-
-All rights reserved for now.
+원작 저장소에는 LICENSE 파일이 없고, README에 "All rights reserved for now."라고 적혀 있습니다. 이 번역 포크는 학습과 소개를 위한 비공식 한글판이며, 원작의 모든 권리는 원작자 [Seawolf0](https://github.com/Seawolf0)에게 있습니다. 원작자가 요청하면 즉시 내리겠습니다.
