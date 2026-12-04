@@ -1667,7 +1667,7 @@ const Mode3D = (() => {
     const l = L(); C.lsel.set(S.li); C.lon.set(l.on); C.kind.set(l.kind); C.az.set(l.az); C.el.set(l.el); C.width.set(l.width); C.aim.set(l.aim);
     C.temp.set(l.temp); C.hue.set(l.hue); C.wave.set(l.wave); C.power.set(l.power);
     C.temp.style.display = l.kind === 0 ? '' : 'none'; C.hue.style.display = l.kind === 1 ? '' : 'none'; C.wave.style.display = l.kind === 2 ? '' : 'none';
-    panelEls.light.sub(S.lights.filter(x => x.on).length + ' of 3 on');
+    panelEls.light.sub(S.lights.filter(x => x.on).length + '/3 켜짐');
   }
   function refreshVis() { C.vis.set(k => S.objs[k].on); C.aim.options(aimOptions()); C.aim.set(L().aim); }
   function refreshSelection() {
@@ -2566,7 +2566,7 @@ const Tour = (() => {
   }
   function fill() {
     const s = steps[i]; shownFor = s;
-    $('.tour-n', card).textContent = (i + 1) + ' of ' + steps.length; $('h4', card).textContent = s.t; $('p', card).textContent = s.b;
+    $('.tour-n', card).textContent = (i + 1) + ' / ' + steps.length; $('h4', card).textContent = s.t; $('p', card).textContent = s.b;
     $('[data-a="back"]', card).disabled = i === 0; $('[data-a="next"]', card).textContent = i === steps.length - 1 ? '완료' : '다음';
   }
   function go(n) {
